@@ -75,6 +75,18 @@ export const chips: Chip[] = [
 
 export const projects: Project[] = [
   {
+    id: 'ar-public-school',
+    emoji: '🏫',
+    image: '/images/projects/ar-public-school.png',
+    featured: true,
+    tags: ['School Website', 'Admissions', 'Responsive UI'],
+    title: 'A.R. Public School',
+    desc: 'A modern public school website showcasing admissions, academics, campus life, and school information.',
+    demo: 'https://www.arpublicschool.in/',
+    github: 'https://www.arpublicschool.in/',
+    gradient: 'linear-gradient(135deg,#1d4ed8,#f59e0b)'
+  },
+  {
     id: 'shopverse',
     emoji: '🛒',
     image: '/images/projects/uphaarbox.png',

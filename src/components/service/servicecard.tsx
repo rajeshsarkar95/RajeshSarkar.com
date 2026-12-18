@@ -11,12 +11,12 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
     return (
         <article
             className={`
-        group relative flex flex-col gap-5 p-6 rounded-2xl border cursor-default
-        bg-slate-900/60 backdrop-blur-sm
-        transition-all duration-300 ease-out overflow-hidden
+        group relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6 cursor-default
+        bg-[var(--surface)] backdrop-blur-sm
+        transition-all duration-300 ease-out
         ${hovered
-                    ? "border-slate-600/60 bg-slate-800/70 -translate-y-1 shadow-2xl shadow-black/40"
-                    : "border-slate-800/70 hover:border-slate-700/60"
+                    ? "border-[var(--accent)] -translate-y-1 shadow-xl shadow-black/10"
+                    : "border-[var(--border)] hover:border-[var(--border2)]"
                 }
       `}
             style={{ animationDelay: `${index * 60}ms` }}
@@ -34,7 +34,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
                 }}
                 aria-hidden="true"
             />
-            <span className="absolute top-5 right-5 text-xs font-mono font-semibold text-slate-700 select-none">
+            <span className="absolute top-5 right-5 font-mono text-xs font-semibold text-[var(--text3)] select-none">
                 {String(index + 1).padStart(2, "0")}
             </span>
             <div
@@ -47,10 +47,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
                 <ServiceIcon name={icon} className={`w-6 h-6 ${accentColor}`} />
             </div>
             <div className="flex flex-col gap-2 flex-1">
-                <h3 className="text-white font-bold text-[17px] leading-snug tracking-tight pr-6">
+                <h3 className="pr-6 text-[17px] font-bold leading-snug tracking-tight text-[var(--text)]">
                     {title}
                 </h3>
-                <p className="text-slate-400 text-sm font-light leading-relaxed">
+                <p className="text-sm leading-relaxed text-[var(--text2)]">
                     {description}
                 </p>
             </div>

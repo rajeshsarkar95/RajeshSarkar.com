@@ -30,19 +30,17 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer role="contentinfo" className="bg-[var(--bg2)] border-t border-[var(--border)] py-12 relative z-10">
+    <footer role="contentinfo" className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)] py-10">
       <div className="c-container">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="font-syne text-xl font-black mb-1.5 bg-gradient-to-r from-[var(--accent)] to-[var(--accent3)] bg-clip-text text-transparent">
-              Rajesh Sarkar
+            <p className="font-syne text-2xl font-bold">Rajesh<span className="text-[var(--accent)]">.</span></p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--text2)]">
+              Full Stack Developer crafting reliable, maintainable web applications.
             </p>
-            <p className="text-xs text-[var(--text3)]">
-              © {new Date().getFullYear()} Rajesh Sarkar. Built with ❤️ and lots of ☕
-            </p>
+            <p className="mt-5 text-xs text-[var(--text3)]">© 2026 Rajesh Sarkar</p>
           </div>
-
-          <nav aria-label="Social links" className="flex gap-3">
+          <nav aria-label="Social links" className="flex items-center gap-2">
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
@@ -50,11 +48,18 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="c-social-link"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text2)] transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--text)]"
               >
                 {s.icon}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="ml-2 h-10 rounded-full border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
+            >
+              Back to top ↑
+            </button>
           </nav>
         </div>
       </div>

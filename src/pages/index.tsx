@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import Head from 'next/head'
 import type { NextPage } from 'next'
 
-import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import HeroSection from '@/components/sections/HeroSection'
 import AboutSection from '@/components/sections/AboutSection'
@@ -104,21 +103,38 @@ const Home: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Rajesh Sarkar — Full Stack Developer | MERN Stack</title>
+        <title>Rajesh Sarkar — Full Stack Developer</title>
         <meta
           name="description"
-          content="Full Stack MERN Developer from Uttar Pradesh, India. Building scalable, efficient, user-focused web applications with React, Next.js, Node.js, MongoDB & TypeScript."
+          content="Portfolio of Rajesh Sarkar, a Full Stack Developer building scalable web applications with React, Next.js, Node.js, and MongoDB."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content="Rajesh Sarkar — Full Stack Developer" />
-        <meta property="og:description" content="Building scalable, efficient, user-focused web applications." />
+        <meta property="og:description" content="Explore Rajesh Sarkar's projects, experience, skills, and full-stack development work." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://prorajeshsarkar.vercel.app" />
+        <meta name="twitter:card" content="summary" />
         <link rel="icon" href="/favicon.ico" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Rajesh Sarkar",
+              url: "https://prorajeshsarkar.vercel.app",
+              jobTitle: "Full Stack Developer",
+              sameAs: [
+                "https://github.com/rajeshsarkar95",
+                "https://www.linkedin.com/in/rajesh-sarkar-9777b0302/",
+              ],
+            }),
+          }}
+        />
       </Head>
       <div className="noise-overlay" aria-hidden="true" />
       <AmbientOrbs />
       <CursorGlow />
-      <Navbar />
-
       <main id="main-content" role="main">
         <HeroSection />
         <AboutSection />

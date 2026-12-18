@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/router";
+import Link from "next/link";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 
 type NavLink = {
@@ -12,12 +15,15 @@ const NAV_LINKS: NavLink[] = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Music", href: "/music" },
-  { label: "images", href: "/imagesgalary" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#Education" },
   { label: "Contact", href: "#contact" },
-  { label: "certificates", href: "/certificate" },
+];
+
+const PAGE_LINKS: NavLink[] = [
+  { label: "Music", href: "/music" },
+  { label: "Gallery", href: "/imagesgalary" },
+  { label: "Certificates", href: "/certificate" },
 ];
 
 function scrollToSection(href: string): void {
@@ -27,27 +33,49 @@ function scrollToSection(href: string): void {
 
 export default function Navbar(): JSX.Element {
   const { isDark, toggleTheme } = useTheme();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState("#about");
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 50);
 
     window.addEventListener("scroll", handler, { passive: true });
+    handler();
+
+    const sections = NAV_LINKS
+      .map((link) => (link.href.startsWith("#") ? document.querySelector(link.href) : null))
+      .filter((section): section is Element => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(`#${visible.target.id}`);
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0.05, 0.2, 0.5] }
+    );
+    sections.forEach((section) => observer.observe(section));
 
     return () => {
       window.removeEventListener("scroll", handler);
+      observer.disconnect();
     };
   }, []);
 
   const handleNav = useCallback((href: string): void => {
     setMenuOpen(false);
-    if (href.startsWith("#")){
-      scrollToSection(href);
+    if (href.startsWith("#")) {
+      if (router.pathname === "/") {
+        scrollToSection(href);
+      } else {
+        void router.push(`/${href}`);
+      }
     } else {
-      window.location.href = href;
+      void router.push(href);
     }
-  }, []);
+  }, [router]);
   return (
     <>
       <nav
@@ -56,32 +84,56 @@ export default function Navbar(): JSX.Element {
         className={[
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-[var(--bg2)]/90 backdrop-blur-xl border-b border-[var(--border)] shadow-lg"
-            : "",
+            ? "border-b border-[var(--border)] bg-[var(--bg)]/88 shadow-[0_8px_32px_rgba(0,0,0,.08)] backdrop-blur-xl"
+            : "bg-transparent",
         ].join(" ")}
       >
         <div className="c-container">
-          <div className="flex items-center justify-between h-[72px]">
+          <div className="flex h-[72px] items-center justify-between">
             <button
-              onClick={() => scrollToSection("#hero")}
+              onClick={() => (router.pathname === "/" ? scrollToSection("#hero") : void router.push("/"))}
               aria-label="Go to top"
-              className="font-syne text-[22px] font-black tracking-tight bg-gradient-to-r from-[var(--accent)] to-[var(--accent3)] bg-clip-text text-transparent"
+              className="font-syne text-lg font-bold tracking-tight text-[var(--text)]"
             >
-              !!Rajesh
+              Rajesh<span className="text-[var(--accent)]">.</span>
             </button>
-            <ul className="hidden md:flex gap-9 list-none">
+            <ul className="hidden items-center gap-0.5 list-none lg:flex">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNav(link.href)}
-                    className="c-nav-link"
+                    className={`relative rounded-full px-2 py-2 text-[12px] font-medium transition ${
+                      activeSection === link.href ? "text-[var(--text)]" : "text-[var(--text2)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {link.label}
+                    {activeSection === link.href && (
+                      <span className="absolute inset-x-3 -bottom-0.5 h-px bg-[var(--accent)]" />
+                    )}
+                  </button>
+                </li>
+              ))}
+              {PAGE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <button
+                    onClick={() => handleNav(link.href)}
+                    className={`relative rounded-full px-2 py-2 text-[12px] font-medium transition ${
+                      router.pathname === link.href ? "text-[var(--accent)]" : "text-[var(--text2)] hover:text-[var(--text)]"
+                    }`}
                   >
                     {link.label}
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <a
+                href="/cv/Rajesh_Sarkar_CV.pdf"
+                download
+                className="hidden rounded-full border border-[var(--border2)] px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)] lg:inline-flex"
+              >
+                Resume
+              </a>
               <button
                 onClick={toggleTheme}
                 aria-label={
@@ -89,27 +141,25 @@ export default function Navbar(): JSX.Element {
                     ? "Switch to light mode"
                     : "Switch to dark mode"
                 }
-                className="w-10 h-10 rounded-[10px] border border-[var(--border2)] bg-[var(--surface)] text-[var(--text2)] flex items-center justify-center transition-all hover:bg-[var(--surface2)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
               >
-                {isDark ? "🌙" : "☀️"}
+                {isDark ? <Moon size={16} /> : <Sun size={16} />}
               </button>
 
               <button
                 onClick={() => handleNav("#contact")}
-                className="hidden md:block c-btn-primary py-2 px-5 text-sm"
+                className="hidden rounded-full bg-[var(--text)] px-4 py-2 text-xs font-semibold text-[var(--bg)] transition hover:opacity-90 lg:block"
               >
-                Hire Me
+                Let&apos;s talk
               </button>
 
               <button
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
-                className="md:hidden flex flex-col gap-[5px] p-2"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] lg:hidden"
               >
-                <span className="w-[22px] h-0.5 bg-[var(--text)] rounded"/>
-                <span className="w-[22px] h-0.5 bg-[var(--text)] rounded"/>
-                <span className="w-[22px] h-0.5 bg-[var(--text)] rounded"/>
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
               </button>
             </div>
           </div>
@@ -119,17 +169,32 @@ export default function Navbar(): JSX.Element {
         <div
           role="navigation"
           aria-label="Mobile navigation"
-          className="fixed top-[72px] left-0 right-0 z-40 bg-[var(--bg2)] border-b border-[var(--border)] backdrop-blur-xl md:hidden"
+          className="fixed top-[72px] left-0 right-0 z-40 bg-[var(--bg2)] border-b border-[var(--border)] backdrop-blur-xl lg:hidden"
         >
           <ul className="flex flex-col gap-1 p-5 list-none">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <button
                   onClick={() => handleNav(link.href)}
-                  className="w-full text-left px-4 py-3 rounded-lg text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-all text-sm font-medium"
+                  className={`w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition ${
+                    activeSection === link.href ? "bg-[var(--surface)] text-[var(--text)]" : "text-[var(--text2)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                  }`}
                 >
                   {link.label}
                 </button>
+              </li>
+            ))}
+            {PAGE_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`block rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium ${
+                    router.pathname === link.href ? "bg-[var(--surface)] text-[var(--accent)]" : "text-[var(--text2)]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>

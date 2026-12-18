@@ -1,324 +1,304 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
 
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+
+type Language = "Hindi" | "Punjabi" | "Bengali";
 type Track = {
   id: string;
   title: string;
   genre: string;
-  language: "Hindi" | "Punjabi" | "Bengali";
+  language: Language;
   videoId: string;
 };
 
 const TRACKS: Track[] = [
-  // { id: "1", title: "Dhokha", genre: "Sad Pop", language: "Hindi", videoId: "2JBYnvUlAEc"},
-  // { id: "2", title: "Dil Tod Ke (Lo-Fi)", genre: "Lo-Fi", language: "Hindi", videoId: "qA5DewVExi4" },
   { id: "3", title: "Tum Hi Aana", genre: "Romantic", language: "Hindi", videoId: "JYodEWUdIso" },
-  // { id: "4", title: "Ye Haal e Dil (Pehchaan OST)", genre: "OST", language: "Hindi", videoId: "XvYX_sS8GkQ" },
-  { id: "5", title: "Rihaee", genre: "Melody", language: "Hindi", videoId: "Fts6wEXO5vI" },
-  // { id: "6", title: "Mera Yaar Miladay", genre: "Sufi", language: "Hindi", videoId: "Y1A3WLfmGP4" },
-  { id: "7", title: "Channa Ve (Sufna)", genre: "Romantic", language: "Punjabi", videoId: "pQCGfuvxvSE" },
+  // { id: "5", title: "Rihaee", genre: "Melody", language: "Hindi", videoId: "Fts6wEXO5vI" },
+  // { id: "7", title: "Channa Ve (Sufna)", genre: "Romantic", language: "Punjabi", videoId: "pQCGfuvxvSE"},
   { id: "8", title: "Jab Tu Saath Nahi Hota", genre: "Romantic", language: "Hindi", videoId: "ock6lBxL65I" },
+
   { id: "9", title: "Best Of Yasser Desai", genre: "Hits Mix", language: "Hindi", videoId: "rhbYgQJI8Yw" },
-  { id: "10", title: "atif", genre: "Romantic", language: "Hindi", videoId: "B-J_PuEhyOM" },
+  { id: "10", title: "Atif", genre: "Romantic", language: "Hindi", videoId: "B-J_PuEhyOM" },
   { id: "11", title: "Sunn Mere Dil", genre: "Romantic", language: "Punjabi", videoId: "AyLTRvvCjAo" },
   { id: "12", title: "Jaate Hue Lamhon", genre: "Romantic", language: "Hindi", videoId: "rFwmYM73pOI" },
-  // { id: "13", title: "Rabba Janda", genre: "Romantic", language: "Punjabi", videoId: "KfFbnOXWt4A" },
 ];
 
 const LANGUAGE_CONFIG = {
-  Hindi: { emoji: "🇮🇳", accent: "from-orange-500 to-rose-500", pill: "bg-orange-500/15 text-orange-300 border-orange-500/30", glow: "shadow-orange-500/20" },
-  Punjabi: { emoji: "🌾", accent: "from-amber-400 to-orange-500", pill: "bg-amber-500/15 text-amber-300 border-amber-500/30", glow: "shadow-amber-500/20" },
-  Bengali: { emoji: "🇧🇩", accent: "from-emerald-400 to-teal-500", pill: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", glow: "shadow-emerald-500/20" },
+  Hindi: { emoji: "IN", accent: "from-orange-500 to-rose-500", ring: "ring-orange-400/30" },
+  Punjabi: { emoji: "PB", accent: "from-amber-400 to-orange-500", ring: "ring-amber-400/30" },
+  Bengali: { emoji: "BN", accent: "from-emerald-400 to-teal-500", ring: "ring-emerald-400/30" },
 } as const;
 
-const ALL_LANGUAGES = ["All", ...Object.keys(LANGUAGE_CONFIG)] as const;
-type TabValue = (typeof ALL_LANGUAGES)[number];
+const TABS = ["All", "Hindi", "Punjabi", "Bengali"] as const;
+type Tab = (typeof TABS)[number];
 
-function formatTime(seconds: number){
-  if (isNaN(seconds) || seconds < 0) return "0:00";
+function formatTime(seconds: number) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
-  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
-function SoundBars() {
+function Equalizer({ active }: { active: boolean }) {
   return (
-    <div className="flex items-end gap-[3px] h-5">
-      {[60, 100, 75, 45].map((h, i) => (
-        <div
-          key={i}
-          className="w-[3px] bg-white rounded-full animate-pulse"
-          style={{
-            height: `${h}%`,
-            animationDuration: `${0.6 + i * 0.15}s`,
-            animationDelay: `${i * 0.1}s`,
-          }}
+    <div className="flex h-5 items-end gap-1" aria-hidden="true">
+      {[0, 1, 2, 3].map((bar) => (
+        <span
+          key={bar}
+          className={`w-1 rounded-full bg-white ${active ? "animate-pulse" : "h-1"}`}
+          style={active ? { height: `${8 + bar * 3}px`, animationDelay: `${bar * 120}ms` } : undefined}
         />
       ))}
     </div>
   );
 }
 
-function PlayerCard({
-  id,
-  title,
-  genre,
-  language,
-  videoId,
-  isActive,
-  onPlay,
-  onStop,
-}: Track & { isActive: boolean; onPlay: () => void; onStop: () => void }) {
-  const cfg = LANGUAGE_CONFIG[language];
-  const playerRef = useRef<any>(null);
-  const containerId = `yt-player-${id}`;
-
+export default function MusicGrid() {
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<Tab>("All");
+  const [query, setQuery] = useState("");
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const playerRef = useRef<any>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Initialize YouTube Player API when active
+  const activeTrack = TRACKS.find((track) => track.id === activeId) ?? null;
+  const filteredTracks = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return TRACKS.filter((track) => {
+      const matchesTab = activeTab === "All" || track.language === activeTab;
+      const matchesQuery =
+        !normalizedQuery ||
+        track.title.toLowerCase().includes(normalizedQuery) ||
+        track.genre.toLowerCase().includes(normalizedQuery);
+      return matchesTab && matchesQuery;
+    });
+  }, [activeTab, query]);
+  const featuredTrack = activeTrack ?? filteredTracks[0] ?? TRACKS[0];
+
   useEffect(() => {
-    if (!isActive) {
+    if (!activeTrack) {
+      setCurrentTime(0);
+      setDuration(0);
+      if (intervalRef.current) clearInterval(intervalRef.current);
       if (playerRef.current) {
         playerRef.current.destroy();
         playerRef.current = null;
       }
-      setCurrentTime(0);
-      setDuration(0);
       return;
     }
 
-    let interval: NodeJS.Timeout;
-
+    const containerId = `premium-yt-player-${activeTrack.id}`;
     const createPlayer = () => {
-      // @ts-ignore
+      // @ts-ignore YouTube IFrame API is loaded dynamically.
       playerRef.current = new window.YT.Player(containerId, {
-        height: "0",
-        width: "0",
-        videoId: videoId,
-        playerVars: {
-          autoplay: 1,
-          controls: 0,
-          playsinline: 1,
-        },
+        height: "1",
+        width: "1",
+        videoId: activeTrack.videoId,
+        playerVars: { autoplay: 1, controls: 0, playsinline: 1 },
         events: {
           onReady: (event: any) => {
             event.target.playVideo();
-            setDuration(event.target.getDuration());
+            setDuration(event.target.getDuration() || 0);
           },
           onStateChange: (event: any) => {
-            // State 1 = PLAYING
+            if (intervalRef.current) clearInterval(intervalRef.current);
             if (event.data === 1) {
-              interval = setInterval(() => {
-                if (playerRef.current && playerRef.current.getCurrentTime) {
-                  setCurrentTime(playerRef.current.getCurrentTime());
-                  setDuration(playerRef.current.getDuration());
+              intervalRef.current = setInterval(() => {
+                if (playerRef.current?.getCurrentTime) {
+                  setCurrentTime(playerRef.current.getCurrentTime() || 0);
+                  setDuration(playerRef.current.getDuration() || 0);
                 }
               }, 500);
-            } else {
-              clearInterval(interval);
             }
+            if (event.data === 0) setActiveId(null);
           },
         },
       });
     };
 
-    // Load API Script if not present
     // @ts-ignore
-    if (!window.YT) {
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.body.appendChild(tag);
-      // @ts-ignore
-      window.onYouTubeIframeAPIReady = () => createPlayer();
-    } else {
+    if (window.YT?.Player) {
       createPlayer();
+    } else {
+      const existingScript = document.querySelector<HTMLScriptElement>('script[src="https://www.youtube.com/iframe_api"]');
+      if (!existingScript) {
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.body.appendChild(tag);
+      }
+      // @ts-ignore
+      window.onYouTubeIframeAPIReady = createPlayer;
     }
 
     return () => {
-      clearInterval(interval);
+      if (intervalRef.current) clearInterval(intervalRef.current);
       if (playerRef.current) {
         playerRef.current.destroy();
         playerRef.current = null;
       }
     };
-  }, [isActive, videoId, containerId]);
+  }, [activeTrack]);
 
-  // Handle Seek click on progress bar
-  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!playerRef.current || !duration) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const newPercent = clickX / rect.width;
-    const seekTime = newPercent * duration;
-
-    playerRef.current.seekTo(seekTime, true);
-    setCurrentTime(seekTime);
+  const seek = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!duration || !playerRef.current?.seekTo) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const position = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const nextTime = position * duration;
+    playerRef.current.seekTo(nextTime, true);
+    setCurrentTime(nextTime);
   };
 
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div
-      className={`relative rounded-2xl border transition-all duration-300 overflow-hidden ${
-        isActive
-          ? `bg-slate-800/90 border-white/20 shadow-xl ${cfg.glow} scale-[1.01]`
-          : "bg-slate-900/60 border-white/5 hover:border-white/10"
-      }`}
-    >
-      {/* Target div for YouTube IFrame API */}
-      <div id={containerId} className="hidden" />
-
-      {/* Accent Strip */}
-      <div className={`h-1 w-full bg-gradient-to-r ${cfg.accent}`}/>
-      <div className="p-4 flex flex-col gap-3">
-        <div className="flex items-center gap-4">
-          <div
-            className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-gradient-to-br ${cfg.accent} flex items-center justify-center shadow-md`}
-          >
-            {isActive ? <SoundBars /> : <span className="text-xl sm:text-2xl">🎵</span>}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-              <span className={`text-[10px] font-semibold uppercase tracking-wider border rounded-full px-2 py-0.5 ${cfg.pill}`}>
-                {cfg.emoji} {language}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider text-slate-500 font-medium">{genre}</span>
-            </div>
-            <h3 className="text-white font-semibold text-sm leading-tight truncate">{title}</h3>
-          </div>
-
-          <div className="shrink-0">
-            {isActive ? (
-              <button
-                onClick={onStop}
-                className="text-xs font-semibold text-red-400 bg-red-500/10 hover:bg-red-500/20 active:scale-95 px-3.5 py-2 rounded-full transition-all"
-              >
-                ⏹ Stop
-              </button>
-            ) : (
-              <button
-                onClick={onPlay}
-                className={`text-xs font-semibold text-white bg-gradient-to-r ${cfg.accent} hover:opacity-90 active:scale-95 px-3.5 py-2 rounded-full transition-all shadow-md`}
-              >
-                ▶ Play
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Progress Bar (Visible when Active) */}
-        {isActive && (
-          <div className="pt-1 flex flex-col gap-1">
-            <div
-              onClick={handleSeek}
-              className="w-full h-2 bg-slate-700/60 rounded-full cursor-pointer relative overflow-hidden group"
-            >
-              <div
-                className={`h-full bg-gradient-to-r ${cfg.accent} rounded-full transition-all duration-150`}
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            <div className="flex justify-between items-center text-[10px] text-slate-400 font-mono">
-              <span>{formatTime(currentTime)}</span>
-              <span>{formatTime(duration)}</span>
-            </div>
-          </div>
-        )}
+    <main className="relative min-h-screen overflow-hidden bg-[#09090b] text-white">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-[-12rem] top-[-10rem] h-[34rem] w-[34rem] rounded-full bg-violet-600/20 blur-[120px]" />
+        <div className="absolute bottom-[-16rem] right-[-10rem] h-[38rem] w-[38rem] rounded-full bg-fuchsia-600/15 blur-[140px]" />
       </div>
-    </div>
-  );
-}
 
-export default function MusicGrid() {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<TabValue>("All");
-
-  const filtered = activeTab === "All" ? TRACKS : TRACKS.filter((t) => t.language === activeTab);
-  const activeTrack = TRACKS.find((t) => t.id === activeId);
-
-  const counts = ALL_LANGUAGES.reduce<Record<string, number>>((acc, lang) => {
-    acc[lang] = lang === "All" ? TRACKS.length : TRACKS.filter((t) => t.language === lang).length;
-    return acc;
-  }, {});
-
-  return (
-    <main className="min-h-screen w-full bg-slate-950 flex flex-col justify-between text-slate-100">
-      <div>
-        <header className="px-4 pt-10 pb-6 text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1 mb-4 backdrop-blur-sm">
-            <span className="text-xs">🎧</span>
-            <span className="text-[11px] font-medium text-slate-400 tracking-wider uppercase">Audio Player</span>
+      <div className="relative mx-auto max-w-7xl px-4 pb-36 pt-24 sm:px-6 lg:px-8">
+        <header className="mb-10 flex items-center justify-between">
+          <Link href="/" className="group flex items-center gap-3 text-sm text-zinc-400 transition hover:text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 transition group-hover:border-white/20">←</span>
+            Portfolio
+          </Link>
+          <div className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-400">
+            Rajesh Radio
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">Music Player</h1>
-          <p className="text-slate-400 text-xs sm:text-sm min-h-[20px] transition-all">
-            {activeId ? (
-              <span className="text-slate-200 font-medium">
-                Now Playing: {activeTrack?.title} · {activeTrack ? LANGUAGE_CONFIG[activeTrack.language].emoji : ""}{" "}
-                {activeTrack?.language}
-              </span>
-            ) : (
-              "Select a track to start listening"
-            )}
-          </p>
         </header>
 
-        <div className="px-4 pb-4 max-w-4xl mx-auto">
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none snap-x">
-            {ALL_LANGUAGES.map((lang) => {
-              const isSelected = activeTab === lang;
-              const cfg = lang !== "All" ? LANGUAGE_CONFIG[lang as Track["language"]] : null;
-              return (
-                <button
-                  key={lang}
-                  onClick={() => setActiveTab(lang)}
-                  className={`shrink-0 snap-start flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
-                    isSelected
-                      ? cfg
-                        ? `bg-gradient-to-r ${cfg.accent} text-white border-transparent shadow-md`
-                        : "bg-white text-slate-900 border-transparent shadow-md"
-                      : "bg-slate-900/80 text-slate-400 border-white/10 hover:border-white/20"
-                  }`}
-                >
-                  {cfg ? `${cfg.emoji} ${lang}` : `🎶 ${lang}`}
-                  <span
-                    className={`text-[10px] rounded-full px-1.5 py-0.5 font-bold ${
-                      isSelected ? "bg-white/20 text-white" : "bg-slate-800 text-slate-400"
-                    }`}
-                  >
-                    {counts[lang]}
-                  </span>
-                </button>
-              );
-            })}
+        <section className="mb-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.32em] text-violet-400">Curated for you</p>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Your sound,<br /><span className="text-zinc-500">beautifully played.</span></h1>
           </div>
+          <label className="flex h-12 w-full items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-5 backdrop-blur lg:w-72">
+            <span className="text-zinc-500">⌕</span>
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search tracks"
+              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-zinc-600"
+            />
+          </label>
+        </section>
+
+        <div className="mb-8 flex gap-2 overflow-x-auto pb-2">
+          {TABS.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                activeTab === tab ? "bg-white text-zinc-950" : "border border-white/10 bg-white/[0.04] text-zinc-400 hover:text-white"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
 
-        <div className="px-4 pb-8 max-w-4xl mx-auto">
-          {filtered.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3">
-              {filtered.map((track) => (
-                <PlayerCard
-                  key={track.id}
-                  {...track}
-                  isActive={activeId === track.id}
-                  onPlay={() => setActiveId(track.id)}
-                  onStop={() => setActiveId(null)}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center py-16 text-slate-500 text-sm gap-2">
-              <span className="text-3xl">🎵</span>
-              No tracks found in this category.
-            </div>
-          )}
-        </div>
+        {filteredTracks.length ? (
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)]">
+            <section className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-6 shadow-2xl shadow-black/30 sm:p-8">
+              <div className={`absolute inset-0 bg-gradient-to-br ${LANGUAGE_CONFIG[featuredTrack.language].accent} opacity-[0.16]`} />
+              <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[55px] border-white/[0.035]" />
+              <div className="relative flex h-full flex-col justify-between">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full border border-white/15 bg-black/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70 backdrop-blur">
+                    {activeTrack ? "Now spinning" : "Featured selection"}
+                  </span>
+                  {activeTrack && <Equalizer active />}
+                </div>
+                <div>
+                  <div className={`mb-8 grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br ${LANGUAGE_CONFIG[featuredTrack.language].accent} shadow-2xl ${activeTrack ? "animate-[spin_18s_linear_infinite]" : ""}`}>
+                    <div className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-zinc-950 text-xs">♪</div>
+                  </div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-white/55">{featuredTrack.genre}</p>
+                  <h2 className="max-w-xl text-4xl font-bold leading-none tracking-tight sm:text-6xl">{featuredTrack.title}</h2>
+                  <div className="mt-7 flex items-center gap-3">
+                    <button
+                      onClick={() => setActiveId(activeId === featuredTrack.id ? null : featuredTrack.id)}
+                      className="grid h-14 w-14 place-items-center rounded-full bg-white text-lg text-zinc-950 shadow-xl transition hover:scale-105"
+                      aria-label={`${activeId === featuredTrack.id ? "Stop" : "Play"} ${featuredTrack.title}`}
+                    >
+                      {activeId === featuredTrack.id ? "■" : "▶"}
+                    </button>
+                    <div>
+                      <p className="text-sm font-semibold">{featuredTrack.language} collection</p>
+                      <p className="mt-1 text-xs text-white/50">Premium stream · YouTube</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="rounded-[2rem] border border-white/[0.08] bg-white/[0.035] p-3 backdrop-blur">
+              <div className="flex items-center justify-between px-3 pb-3 pt-2">
+                <h3 className="text-sm font-semibold">Track list</h3>
+                <span className="text-xs text-zinc-500">{filteredTracks.length} tracks</span>
+              </div>
+              <div className="max-h-[560px] space-y-1 overflow-y-auto pr-1">
+                {filteredTracks.map((track, index) => {
+                  const active = activeId === track.id;
+                  const config = LANGUAGE_CONFIG[track.language];
+                  return (
+                    <article
+                      key={track.id}
+                      className={`group flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition ${
+                        active ? "border-violet-400/30 bg-violet-500/10" : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.05]"
+                      }`}
+                    >
+                      <span className="w-5 text-center font-mono text-[10px] text-zinc-600">{(index + 1).toString().padStart(2, "0")}</span>
+                      <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${config.accent} text-sm`}>
+                        {active ? <Equalizer active /> : "♪"}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold">{track.title}</p>
+                        <p className="mt-1 truncate text-[11px] text-zinc-500">{track.genre} · {track.language}</p>
+                      </div>
+                      <button
+                        onClick={() => setActiveId(active ? null : track.id)}
+                        aria-label={`${active ? "Stop" : "Play"} ${track.title}`}
+                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-xs transition ${
+                          active ? "bg-violet-500 text-white" : "bg-white/10 text-white opacity-70 group-hover:opacity-100"
+                        }`}
+                      >
+                        {active ? "■" : "▶"}
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          </div>
+        ) : (
+          <div className="rounded-3xl border border-white/[0.07] py-20 text-center text-zinc-500">No tracks found.</div>
+        )}
       </div>
 
-      <footer className="text-center text-slate-600 text-[11px] py-6 border-t border-white/5">
-        Streamed via YouTube IFrame API · Interactive Progress Bar Included
-      </footer>
+      {activeTrack && (
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-zinc-950/95 px-4 py-4 backdrop-blur-xl sm:px-6">
+          <div id={`premium-yt-player-${activeTrack.id}`} className="fixed left-[-100px] top-[-100px] h-px w-px opacity-0" />
+          <div className="mx-auto grid max-w-7xl gap-3 sm:grid-cols-[1fr_minmax(280px,1.4fr)_1fr] sm:items-center">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{activeTrack.title}</p>
+              <p className="text-xs text-zinc-500">{activeTrack.language} · {activeTrack.genre}</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button onClick={() => setActiveId(null)} className="text-zinc-400 hover:text-white" aria-label="Stop playback">■</button>
+              <span className="w-9 text-right font-mono text-[10px] text-zinc-500">{formatTime(currentTime)}</span>
+              <div onClick={seek} className="h-1.5 flex-1 cursor-pointer rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-400" style={{ width: `${progress}%` }} />
+              </div>
+              <span className="w-9 font-mono text-[10px] text-zinc-500">{formatTime(duration)}</span>
+            </div>
+            <div className="hidden justify-end text-xs text-zinc-600 sm:flex">Now playing</div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

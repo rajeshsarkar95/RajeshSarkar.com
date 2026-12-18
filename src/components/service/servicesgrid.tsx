@@ -14,20 +14,17 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
 }) => {
     return (
         <section
-            className="relative bg-slate-950 py-14 sm:py-20 lg:py-32 overflow-hidden"
+            className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--bg2)]/35 py-14 sm:py-20 lg:py-28"
             aria-labelledby="services-heading"
         >
             <div
                 className="absolute inset-0 pointer-events-none"
                 aria-hidden="true"
                 style={{
-                    backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)
-          `,
-                    backgroundSize: "32px 32px",
-                    maskImage:
-                        "radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent)",
+                    backgroundImage:
+                        "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
+                    backgroundSize: "48px 48px",
+                    maskImage: "radial-gradient(ellipse 72% 58% at 50% 20%, black, transparent)",
                 }}
             />
             <div
@@ -49,12 +46,12 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                         </div>
                     ))}
                 </div>
-                <div className="mt-12 sm:mt-16 lg:mt-20 pt-8 sm:pt-10 border-t border-slate-800/80 text-center px-4 sm:px-0">
-                    <p className="text-slate-400 text-sm sm:text-[15px]">
+                <div className="mt-12 border-t border-[var(--border)] px-4 pt-8 text-center sm:mt-16 sm:px-0">
+                    <p className="text-sm text-[var(--text2)]">
                         Need something not listed above?{" "}
                         <a
                             href="#contact"
-                            className="inline-flex items-center gap-1 font-semibold text-white underline decoration-slate-600 underline-offset-4 transition-colors hover:decoration-white"
+                            className="inline-flex items-center gap-1 font-semibold text-[var(--text)] underline decoration-[var(--border2)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
                         >
                             Let&apos;s talk about your project
                         </a>

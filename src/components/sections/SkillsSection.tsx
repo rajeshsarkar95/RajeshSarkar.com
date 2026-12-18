@@ -1,107 +1,111 @@
-import { skills, chips } from '@/data/portfolio'
+import {
+  SiReact,
+  SiNextdotjs,
+  SiJavascript,
+  SiTypescript,
+  SiTailwindcss,
+  SiRedux,
+  SiNodedotjs,
+  SiExpress,
+  SiSocketdotio,
+  SiMongodb,
+  SiMysql,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiVercel,
+  SiGooglegemini,
+} from "react-icons/si";
+import { SiHtml5, SiCss } from "react-icons/si";
+import { RiOpenaiFill } from "react-icons/ri";
+
+const categories = [
+  {
+    title: "Frontend",
+    note: "Interfaces and experiences",
+    skills: [
+      ["HTML5", SiHtml5, "#e34f26"],
+      ["CSS3", SiCss, "#1572b6"],
+      ["JavaScript", SiJavascript, "#f7df1e"],
+      ["TypeScript", SiTypescript, "#3178c6"],
+      ["React.js", SiReact, "#61dafb"],
+      ["Next.js", SiNextdotjs, "#a1a1aa"],
+      ["Tailwind CSS", SiTailwindcss, "#06b6d4"],
+      ["Redux", SiRedux, "#764abc"],
+    ],
+  },
+  {
+    title: "Backend",
+    note: "Services and application logic",
+    skills: [
+      ["Node.js", SiNodedotjs, "#339933"],
+      ["Express.js", SiExpress, "#a1a1aa"],
+      ["REST APIs", SiExpress, "#a1a1aa"],
+      ["Authentication", SiSocketdotio, "#a1a1aa"],
+      ["Socket.IO", SiSocketdotio, "#a1a1aa"],
+    ],
+  },
+  {
+    title: "Data",
+    note: "Persistent application data",
+    skills: [
+      ["MongoDB", SiMongodb, "#47a248"],
+      ["MySQL", SiMysql, "#4479a1"],
+    ],
+  },
+  {
+    title: "Tools & AI",
+    note: "Delivery and intelligent features",
+    skills: [
+      ["Git", SiGit, "#f05032"],
+      ["GitHub", SiGithub, "#a1a1aa"],
+      ["Postman", SiPostman, "#ff6c37"],
+      ["Vercel", SiVercel, "#a1a1aa"],
+      ["Gemini API", SiGooglegemini, "#4285f4"],
+      ["OpenAI API", RiOpenaiFill, "#10a37f"],
+    ],
+  },
+];
 
 export default function SkillsSection() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="c-section">
+    <section id="skills" aria-labelledby="skills-heading" className="c-section bg-[var(--bg)]">
       <div className="c-container">
-        {/* Header: asymmetric, not centered — heading and copy sit side by side like a masthead */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 mb-14 sm:mb-20 reveal items-end">
+        <div className="mb-12 grid gap-5 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <h2
-              id="skills-heading"
-              className="font-syne font-bold text-[var(--text)] text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.08] tracking-tight"
-            >
-              Technical expertise
-            </h2>
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">Capabilities</p>
+            <h2 id="skills-heading" className="text-3xl font-bold tracking-tight sm:text-5xl">Technical expertise</h2>
           </div>
-          <div className="md:col-span-5">
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--text2)] md:text-right">
-              The languages, frameworks and tools I reach for to take
-              products from idea to production.
-            </p>
-          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[var(--text2)] md:col-span-5 md:text-right">
+            A practical stack for designing, building, and shipping full-stack web applications.
+          </p>
         </div>
 
-        {/* Skill list: hairline rows, no cards, no shadows — typography and a thin rule carry the hierarchy */}
-        <div role="list" aria-label="Core technical skills" className="mb-16 sm:mb-24">
-          {skills.map((s, i) => {
-            const Icon = s.icon
-            return (
-              <div key={s.name} role="listitem" aria-label={`${s.name}: ${s.pct}%`} className="group reveal">
-                <div
-                  className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.4fr)_auto] items-center gap-x-4 sm:gap-x-6 py-4 sm:py-5 transition-colors duration-300"
-                  style={{
-                    borderTop: '1px solid var(--border)',
-                    borderBottom: i === skills.length - 1 ? '1px solid var(--border)' : 'none',
-                  }}
-                >
-                  <div className="shrink-0 w-5 h-5 sm:w-[22px] sm:h-[22px] flex items-center justify-center">
-                    {Icon ? (
-                      <Icon
-                        size={18}
-                        strokeWidth={1.75}
-                        style={{ color: 'var(--text2)' }}
-                        className="transition-colors duration-300 group-hover:[color:var(--accent2)]"
-                      />
-                    ) : (
-                      <span className="font-mono text-xs text-[var(--text2)]">{s.name.charAt(0)}</span>
-                    )}
-                  </div>
-
-                  <span className="font-syne font-bold text-[15px] sm:text-lg text-[var(--text)] truncate">
-                    {s.name}
-                  </span>
-
-                  {s.desc && (
-                    <p className="hidden sm:block text-[13px] leading-relaxed text-[var(--text2)] truncate">
-                      {s.desc}
-                    </p>
-                  )}
-
-                  <span className="font-mono text-xs sm:text-[13px] text-[var(--text2)] tabular-nums justify-self-end">
-                    {String(s.pct).padStart(2, '0')}
-                  </span>
+        <div className="grid gap-4 md:grid-cols-2">
+          {categories.map((category) => (
+            <article key={category.title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+              <div className="mb-5 flex items-end justify-between border-b border-[var(--border)] pb-4">
+                <div>
+                  <h3 className="text-xl font-bold">{category.title}</h3>
+                  <p className="mt-1 text-xs text-[var(--text3)]">{category.note}</p>
                 </div>
-
-                {/* proficiency as a thin rule under the row, not a boxed meter */}
-                <div className="h-px w-full" style={{ background: 'var(--border)' }} aria-hidden="true">
-                  <div
-                    className="c-skill-bar-fill h-px"
-                    data-width={s.pct}
-                    style={{ width: '0%', background: 'var(--accent2)' }}
-                  />
-                </div>
+                <span className="font-mono text-xs text-[var(--text3)]">{category.skills.length.toString().padStart(2, "0")}</span>
               </div>
-            )
-          })}
-        </div>
-
-        {/* Additional skills: run as quiet inline text, not button-style pills */}
-        <div className="reveal">
-          <p className="font-mono text-xs text-[var(--text2)] mb-4 sm:mb-5">Also proficient in</p>
-          <div className="flex flex-wrap gap-x-0 gap-y-2.5" role="list" aria-label="Additional skills">
-            {chips.map((c, idx) => {
-              const label = typeof c === 'string' ? c : c.name
-              const ChipIcon = typeof c === 'string' ? null : c.icon
-              const isLast = idx === chips.length - 1
-
-              return (
-                <span key={label} role="listitem" className="inline-flex items-center">
-                  <span className="inline-flex items-center gap-1.5 text-[13px] sm:text-sm text-[var(--text2)] transition-colors duration-200 hover:text-[var(--text)] cursor-default">
-                    {ChipIcon && <ChipIcon size={13} strokeWidth={1.75} style={{ color: 'var(--text2)' }} />}
-                    {label}
-                  </span>
-                  {!isLast && (
-                    <span className="mx-2.5 sm:mx-3 text-[var(--border2)] select-none" aria-hidden="true">
-                      /
-                    </span>
-                  )}
-                </span>
-              )
-            })}
-          </div>
+              <div className="grid grid-cols-2 gap-2">
+                {category.skills.map(([name, Icon, color]) => {
+                  const SkillIcon = Icon as typeof SiReact;
+                  return (
+                    <div key={name as string} className="group flex items-center gap-3 rounded-xl border border-transparent px-2 py-2.5 transition hover:border-[var(--border)] hover:bg-[var(--surface)]">
+                      <SkillIcon style={{ color: color as string }} className="h-4 w-4 shrink-0" />
+                      <span className="text-xs font-medium text-[var(--text2)] transition group-hover:text-[var(--text)]">{name as string}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
