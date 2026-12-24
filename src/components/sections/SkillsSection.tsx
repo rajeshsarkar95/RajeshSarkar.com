@@ -16,7 +16,7 @@ const fallbackIcons: Record<string, ElementType> = {
   performancetuning: Sparkles,
 };
 
-const skillInventory = [...skills, ...chips];
+const skillInventory = [...skills,...chips];
 
 const categories = [
   {
@@ -80,7 +80,7 @@ const categories = [
   },
 ];
 
-export default function SkillsSection() {
+export default function SkillsSection(){
   return (
     <section id="skills" aria-labelledby="skills-heading" className="c-section bg-[var(--bg)]">
       <div className="c-container">
@@ -103,14 +103,12 @@ export default function SkillsSection() {
                 </div>
                 <span className="font-mono text-xs text-[var(--text3)]">{category.names.length.toString().padStart(2, "0")}</span>
               </div>
-
               <div className="grid grid-cols-2 gap-2">
                 {category.names.map((name) => {
                   const entry = skillInventory.find((skill) => normalizeName(skill.name) === normalizeName(name));
                   const normalizedName = normalizeName(name);
                   const SkillIcon = entry?.icon ?? fallbackIcons[normalizedName] ?? Sparkles;
                   const IconComponent = SkillIcon as ElementType;
-
                   return (
                     <div key={name} className="group flex items-center gap-3 rounded-xl border border-transparent px-2 py-2.5 transition hover:border-[var(--border)] hover:bg-[var(--surface)]">
                       <IconComponent style={{ color: entry?.color ?? "#a1a1aa" }} className="h-4 w-4 shrink-0" />
