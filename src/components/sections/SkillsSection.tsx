@@ -97,7 +97,7 @@ export default function SkillsSection(){
           {categories.map((category) => (
             <article key={category.title} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
               <div className="mb-5 flex items-end justify-between border-b border-[var(--border)] pb-4">
-                <div>
+                <div> 
                   <h3 className="text-xl font-bold">{category.title}</h3>
                   <p className="mt-1 text-xs text-[var(--text3)]">{category.note}</p>
                 </div>

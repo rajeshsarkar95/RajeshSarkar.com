@@ -106,7 +106,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "Node.js", "MongoDB", "Express"],
     title: "Pathology Management System",
     desc: "A comprehensive pathology management system for efficient lab operations, patient management, and test result tracking.",
-    demo: "https://github.com/rajeshsarkar95?tab=repositories",
+    demo: "https://pathology-nu.vercel.app/",
     gradient: '',
     github: 'https://github.com/rajeshsarkar95'
   },
