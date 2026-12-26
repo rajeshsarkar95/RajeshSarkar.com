@@ -42,6 +42,7 @@ const shortOrbitLabels: Record<string, string> = {
   "OpenAI APIs": "OpenAI",
   "Gemini APIs": "Gemini",
 };
+
 const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) => (
   inventory.findIndex((item) => normalizeName(item.name) === normalizeName(skill.name)) === index
 ));
