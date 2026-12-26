@@ -24,9 +24,9 @@ interface OrbitRing {
 }
 
 const STATS: Stat[] = [
-  { number: "2+", label: "Years Exp." },
-  { number: "5+", label: "Projects" },
-  { number: "15+", label: "Technologies" },
+  { number: "2+", label: "Years Exp."},
+  { number: "5+", label: "Projects"},
+  { number: "15+", label: "Technologies"},
 ];
 
 const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -72,7 +72,7 @@ const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => {
 
 const reveal = (delay: string) => ({ "--delay": delay }) as CSSProperties;
 const useCountUp = (target: string, durationMs = 1400) => {
-  const [display, setDisplay] = useState("0");
+  const [display, setDisplay] = useState(target);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -80,6 +80,7 @@ const useCountUp = (target: string, durationMs = 1400) => {
       return;
     }
 
+    setDisplay("0");
     const numeric = parseInt(target.replace(/\D/g, ""), 10) || 0;
     const suffix = target.replace(/\d/g, "");
     const start = performance.now();
@@ -100,7 +101,7 @@ const useCountUp = (target: string, durationMs = 1400) => {
 };
 const CodeWindow = () => (
   <div
-    className="cw-root relative w-full max-w-[420px] aspect-square"
+    className="cw-root relative w-full max-w-[520px] aspect-square"
     style={{ containerType: "inline-size" }}
   >
     <style>{`
@@ -115,6 +116,10 @@ const CodeWindow = () => (
         .cw-ring, .cw-counter, .cw-bob, .cw-pop, .cw-ring-in { animation: none !important; }
       }
     `}</style>
+    <div
+      aria-hidden="true"
+      className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/[0.08] blur-[70px]"
+    />
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
       {ORBIT_RINGS.map((ring, ri) => (
         <div key={ri} className="absolute inset-0 flex items-center justify-center">
@@ -177,7 +182,7 @@ const CodeWindow = () => (
     <div
       role="img"
       aria-label="Code editor showing Rajesh Sarkar's developer profile"
-      className="absolute left-1/2 top-1/2 z-10 flex h-[46%] w-[46%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[18px] border border-[var(--border2)] bg-[var(--surface)] shadow-2xl backdrop-blur-xl"
+      className="absolute left-1/2 top-1/2 z-10 flex h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[var(--surface)]/95 shadow-[0_24px_80px_rgba(0,0,0,.45)] backdrop-blur-xl"
       style={{ fontSize: "2.4cqw" }}
     >
       <div className="absolute inset-[-1px] -z-10 rounded-[18px] bg-gradient-to-br from-[var(--accent)]/20 via-transparent to-[var(--accent2)]/10 animate-gradient-shift bg-[length:200%_200%] motion-reduce:animate-none" />
@@ -245,51 +250,54 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-[72px] overflow-hidden z-10 bg-[var(--bg)]">
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[var(--accent)]/10 blur-[140px] rounded-full -z-10 animate-[pulse_8s_ease-in-out_infinite] motion-reduce:animate-none" />
-      <div className="absolute bottom-[-15%] right-[-10%] w-[45%] h-[45%] bg-[var(--accent2)]/10 blur-[140px] rounded-full -z-10 animate-[pulse_10s_ease-in-out_infinite_1s] motion-reduce:animate-none" />
+    <section id="hero" className="relative min-h-[760px] lg:min-h-screen flex items-center pt-[88px] pb-16 overflow-hidden z-10 bg-[var(--bg)]">
+      <div className="absolute inset-0 -z-20 opacity-[0.16]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, var(--text3) 1px, transparent 0)", backgroundSize: "28px 28px", maskImage: "linear-gradient(to right, transparent 5%, black 35%, black 70%, transparent 95%)" }} />
+      <div className="absolute top-[-18%] left-[-12%] w-[55%] h-[55%] bg-[var(--accent)]/[0.13] blur-[150px] rounded-full -z-10" />
+      <div className="absolute bottom-[-20%] right-[-12%] w-[50%] h-[50%] bg-[var(--accent2)]/[0.12] blur-[150px] rounded-full -z-10" />
 
-      <div className="c-container w-full mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="z-20">
+      <div className="c-container w-full mx-auto px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(440px,.82fr)] gap-10 xl:gap-16 items-center">
+          <div className="z-20 max-w-2xl">
             <div className="reveal-item" style={reveal("0.1s")}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border2)] bg-[var(--surface)]/50 text-[var(--text2)] text-sm mb-8 backdrop-blur-md">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 text-[var(--text2)] text-xs mb-7 backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[var(--green)] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--green)]" />
                 </span>
                 <span className="font-medium">Available for opportunities</span>
+                <span className="h-3 w-px bg-[var(--border2)]" />
+                <span className="text-[var(--text3)]">India · Remote</span>
               </div>
             </div>
 
             <h1
-              className="reveal-item font-syne font-black leading-[1.05] tracking-tight mb-4 text-[clamp(42px,5.5vw,72px)]"
+              className="reveal-item font-syne font-black leading-[0.96] tracking-[-0.045em] mb-6 text-[clamp(48px,6.2vw,86px)]"
               style={reveal("0.2s")}
             >
               Hi, I&apos;m <br />
-              <span className="bg-gradient-to-r from-[var(--accent)] via-[var(--accent3)] to-[var(--accent2)] bg-[length:200%_auto] bg-clip-text text-transparent italic animate-gradient-shift motion-reduce:animate-none">
+              <span className="bg-gradient-to-r from-[var(--accent)] via-[var(--accent3)] to-[var(--accent2)] bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-shift motion-reduce:animate-none">
                 Rajesh
               </span>
             </h1>
 
             <p
-              className="reveal-item font-mono text-[var(--accent2)] text-sm mb-6 tracking-widest flex items-center gap-2"
+              className="reveal-item font-mono text-[var(--accent2)] text-xs sm:text-sm mb-5 tracking-[0.16em] uppercase flex items-center gap-2"
               style={reveal("0.3s")}
             >
-              <span className="text-[var(--text3)] opacity-50" aria-hidden="true">&gt;</span>
-              Full Stack Software Engineer — MERN Stack
+              <span className="h-px w-8 bg-[var(--accent2)]" aria-hidden="true" />
+              Full Stack Software Engineer
             </p>
 
             <p
-              className="reveal-item text-[var(--text2)] text-lg leading-relaxed max-w-xl mb-10 opacity-90"
+              className="reveal-item text-[var(--text2)] text-base sm:text-lg leading-7 sm:leading-8 max-w-[590px] mb-9"
               style={reveal("0.4s")}
             >
               I craft scalable, high-performance web applications from Mohali, Chandigarh, India.
-              <span className="text-[var(--text)] font-medium"> 2+ years </span>
+              <span className="text-[var(--text)] font-medium"> 2+ years</span>
               of turning complex problems into elegant solutions.
             </p>
 
-            <div className="reveal-item flex flex-wrap gap-5" style={reveal("0.5s")}>
+            <div className="reveal-item flex flex-wrap gap-3.5" style={reveal("0.5s")}>
               <button
                 type="button"
                 onClick={() => scrollTo("#projects")}
@@ -331,7 +339,7 @@ export default function HeroSection() {
             </div>
 
             <div
-              className="reveal-item flex gap-12 mt-16 pt-10 border-t border-[var(--border)]/50"
+              className="reveal-item flex gap-8 sm:gap-12 mt-12 pt-7 border-t border-[var(--border)]/70"
               style={reveal("0.6s")}
             >
               {STATS.map((item) => (
@@ -340,8 +348,9 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center [perspective:1000px]">
-            <div className="w-full max-w-[420px] animate-float-slow motion-reduce:animate-none transition-transform duration-700 hover:[transform:rotateX(2deg)_rotateY(2deg)]">
+          <div className="relative flex items-center justify-center [perspective:1000px] lg:justify-end">
+            <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[520px] animate-float-slow motion-reduce:animate-none transition-transform duration-700 hover:[transform:rotateX(2deg)_rotateY(2deg)]">
+              <div className="absolute inset-[8%] rounded-full border border-[var(--accent)]/10" />
               <CodeWindow />
             </div>
           </div>
