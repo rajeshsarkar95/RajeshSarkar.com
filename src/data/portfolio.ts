@@ -29,9 +29,13 @@ import {
   SiFigma,
   SiLinux,
   SiGnubash,
+  SiHtml5,
+  SiCss,
 } from 'react-icons/si'
 
 export const skills: Skill[] = [
+  { name: 'HTML5', pct: 90, icon: SiHtml5, color: '#E34F26', desc: 'HTML5 is the standard markup language used to structure and present content on the web.' },
+  { name: 'CSS3', pct: 88, icon: SiCss, color: '#1572B6', desc: 'CSS3 is used to style and lay out responsive web pages.' },
   { name: 'JavaScript', pct: 90, icon: SiJavascript, color: '#F7DF1E', desc: 'JavaScript is a high-level, dynamically typed programming language used to make web pages interactive and dynamic.' },
   { name: 'React.js', pct: 92, icon: SiReact, color: '#61DAFB', desc: '“React.js is a JavaScript library developed by Meta for building reusable and interactive user interfaces using components.' },
   { name: 'Next.js', pct: 88, icon: SiNextdotjs, color: '#FFFFFF', desc: 'Next.js is a React framework used to build modern web applications. It provides features like server-side rendering, static generation, file-based routing, and better performance and SEO.' },

@@ -1,22 +1,8 @@
 import React, { useEffect, useState, type CSSProperties } from "react";
 import type { IconType } from "react-icons";
-import { FaAws } from "react-icons/fa";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiJavascript,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiTypescript,
-  SiRedux,
-  SiGit,
-  SiGithub,
-  SiVercel,
-  SiMysql,
-  SiSocketdotio,
-} from "react-icons/si";
-import { RiOpenaiFill } from "react-icons/ri"
+import type { LucideIcon } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { chips, skills } from "@/data/portfolio";
 
 interface Stat {
   number: string;
@@ -25,7 +11,7 @@ interface Stat {
 
 interface OrbitBadge {
   label: string;
-  icon: IconType;
+  icon: IconType | LucideIcon;
   color: string;
   angle: number;
 }
@@ -43,36 +29,45 @@ const STATS: Stat[] = [
   { number: "15+", label: "Technologies" },
 ];
 
-const ORBIT_RINGS: OrbitRing[] = [
-  {
-    size: 100,
-    duration: 90,
-    badges: [
-      { label: "React", icon: SiReact, color: "#61dafb", angle: -90 },
-      { label: "Next.js", icon: SiNextdotjs, color: "#a1a1aa", angle: -50 },
-      { label: "JavaScript", icon: SiJavascript, color: "#f7df1e", angle: -10 },
-      { label: "Node.js", icon: SiNodedotjs, color: "#339933", angle: 30 },
-      { label: "Express", icon: SiExpress, color: "#a1a1aa", angle: 70 },
-      { label: "MongoDB", icon: SiMongodb, color: "#47a248", angle: 110 },
-      { label: "TypeScript", icon: SiTypescript, color: "#3178c6", angle: 150 },
-      { label: "Redux", icon: SiRedux, color: "#764abc", angle: 190 },
-      { label: "AWS", icon: FaAws, color: "#ff9900", angle: 230 },
-    ],
-  },
-  {
-    size: 74,
-    duration: 60,
-    reverse: false,
-    badges: [
-      { label: "Git", icon: SiGit, color: "#f05032", angle: -60 },
-      { label: "GitHub", icon: SiGithub, color: "#a1a1aa", angle: 0 },
-      { label: "Vercel", icon: SiVercel, color: "#a1a1aa", angle: 60 },
-      { label: "MySQL", icon: SiMysql, color: "#00758f", angle: 120 },
-      { label: "Socket.IO", icon: SiSocketdotio, color: "#a1a1aa", angle: 180 },
-      { label: "OpenAI", icon: RiOpenaiFill, color: "#10a37f", angle: 240 },
-    ],
-  },
+const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+const shortOrbitLabels: Record<string, string> = {
+  "AWS (EC2, S3, Lambda)": "AWS",
+  "ChatGPT (GPT-5.5)": "ChatGPT",
+  "CI/CD Pipelines": "CI/CD",
+  "Linux / Bash": "Linux",
+  "Git / GitHub": "GitHub",
+  "SEO Optimization": "SEO",
+  "Performance Tuning": "Performance",
+  "Jest / Testing": "Testing",
+  "OpenAI APIs": "OpenAI",
+  "Gemini APIs": "Gemini",
+};
+const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) => (
+  inventory.findIndex((item) => normalizeName(item.name) === normalizeName(skill.name)) === index
+));
+
+const ringConfig = [
+  { size: 100, duration: 90 },
+  { size: 82, duration: 70 },
+  { size: 64, duration: 55, reverse: true },
 ];
+
+const badgesByRing = ringConfig.map((_, ringIndex) => (
+  uniqueSkills.filter((__, skillIndex) => skillIndex % ringConfig.length === ringIndex)
+));
+
+const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => {
+  const ringBadges = badgesByRing[ringIndex];
+  return {
+    ...ring,
+    badges: ringBadges.map((skill, badgeIndex) => ({
+      label: shortOrbitLabels[skill.name] ?? skill.name,
+      icon: skill.icon ?? Sparkles,
+      color: skill.color ?? "#a1a1aa",
+      angle: -90 + (360 * badgeIndex) / ringBadges.length,
+    })),
+  };
+});
 
 const reveal = (delay: string) => ({ "--delay": delay }) as CSSProperties;
 const useCountUp = (target: string, durationMs = 1400) => {
@@ -158,12 +153,12 @@ const CodeWindow = () => (
                         >
                           <span
                             className="flex items-center whitespace-nowrap rounded-[0.9em] border border-[var(--border2)] bg-[var(--bg2)]/80 font-mono text-[var(--text2)] backdrop-blur-xl shadow-2xl"
-                            style={{ fontSize: "2.6cqw", padding: "0.45em 0.8em", gap: "0.6em" }}
+                            style={{ fontSize: "1.9cqw", padding: "0.35em 0.65em", gap: "0.45em" }}
                           >
                             <b.icon
                               aria-hidden="true"
                               className="shrink-0"
-                              style={{ width: "1.25em", height: "1.25em", color: b.color }}
+                              style={{ width: "1.15em", height: "1.15em", color: b.color }}
                             />
                             {b.label}
                           </span>
@@ -181,7 +176,7 @@ const CodeWindow = () => (
     <div
       role="img"
       aria-label="Code editor showing Rajesh Sarkar's developer profile"
-      className="absolute left-1/2 top-1/2 z-10 flex h-[50%] w-[50%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[18px] border border-[var(--border2)] bg-[var(--surface)] shadow-2xl backdrop-blur-xl"
+      className="absolute left-1/2 top-1/2 z-10 flex h-[46%] w-[46%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[18px] border border-[var(--border2)] bg-[var(--surface)] shadow-2xl backdrop-blur-xl"
       style={{ fontSize: "2.4cqw" }}
     >
       <div className="absolute inset-[-1px] -z-10 rounded-[18px] bg-gradient-to-br from-[var(--accent)]/20 via-transparent to-[var(--accent2)]/10 animate-gradient-shift bg-[length:200%_200%] motion-reduce:animate-none" />

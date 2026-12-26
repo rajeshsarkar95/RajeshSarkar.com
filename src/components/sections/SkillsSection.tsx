@@ -17,7 +17,6 @@ const fallbackIcons: Record<string, ElementType> = {
 };
 
 const skillInventory = [...skills,...chips];
-
 const categories = [
   {
     title: "Frontend",
