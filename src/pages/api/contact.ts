@@ -7,16 +7,14 @@ export default async function handler(
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method Not Allowed" });
   }
-
   try {
     const { name, email, subject, message } = req.body;
-
     const text = `New Contact Form Submission
-Name: ${name}
-Email: ${email}
-Subject: ${subject}
-Message: ${message}`;
-
+    Name: ${name}
+    Email: ${email}
+    Subject: ${subject}
+    Message: ${message}`;
+    
     const whatsappRes = await fetch(
       `https://graph.facebook.com/v20.0/${process.env.WA_PHONE_NUMBER_ID}/messages`,
       {
@@ -35,7 +33,6 @@ Message: ${message}`;
         }),
       }
     );
-
     if (!whatsappRes.ok) {
       const error = await whatsappRes.text();
       return res.status(502).json({
@@ -43,11 +40,9 @@ Message: ${message}`;
         error,
       });
     }
-
     return res.status(200).json({
       success: true,
     });
-
   } catch (error) {
     console.error(error);
 
