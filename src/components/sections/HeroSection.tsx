@@ -52,6 +52,7 @@ const ringConfig = [
   { size: 64, duration: 55, reverse: true },
 ];
 
+const ORBIT_SLOT_COUNT = 13;
 const badgesByRing = ringConfig.map((_, ringIndex) => (
   uniqueSkills.filter((__, skillIndex) => skillIndex % ringConfig.length === ringIndex)
 ));
@@ -64,7 +65,7 @@ const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => {
       label: shortOrbitLabels[skill.name] ?? skill.name,
       icon: skill.icon ?? Sparkles,
       color: skill.color ?? "#a1a1aa",
-      angle: -90 + (360 * badgeIndex) / ringBadges.length,
+      angle: -90 + (360 * badgeIndex) / ORBIT_SLOT_COUNT,
     })),
   };
 });
