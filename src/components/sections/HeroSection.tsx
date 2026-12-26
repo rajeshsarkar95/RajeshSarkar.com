@@ -1,4 +1,4 @@
-import React, { useEffect,useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
 import { Sparkles } from "lucide-react";
@@ -73,38 +73,6 @@ const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => {
 });
 
 const reveal = (delay: string) => ({ "--delay": delay }) as CSSProperties;
-const useCountUp = (target: string, durationMs = 1400) => {
-  const [display, setDisplay] = useState(target);
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isMounted) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      setDisplay(target);
-      return;
-    }
-    setDisplay("0");
-    const numeric = parseInt(target.replace(/\D/g, ""), 10) || 0;
-    const suffix = target.replace(/\d/g, "");
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) =>{
-      const progress = Math.min((now - start) / durationMs,1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(`${Math.round(eased * numeric)}${suffix}`);
-      if (progress < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, durationMs, isMounted]);
-  return display;
-};
-
 const CodeWindow = () => (
   <div
     className="cw-root relative w-full max-w-[520px] aspect-square"
@@ -235,11 +203,10 @@ const CodeWindow = () => (
 );
 
 const StatItem = ({ item }: { item: Stat }) => {
-  const count = useCountUp(item.number);
   return (
     <div className="flex flex-col gap-1 group cursor-default transition-transform duration-300 hover:-translate-y-1">
       <span className="font-syne text-3xl font-black bg-gradient-to-r from-[var(--text)] to-[var(--text3)] bg-clip-text text-transparent group-hover:from-[var(--accent)] group-hover:to-[var(--accent2)] transition-all duration-500 tabular-nums">
-        {count}
+        {item.number}
       </span>
       <span className="text-[10px] uppercase font-bold text-[var(--text3)] tracking-widest opacity-70 group-hover:opacity-100 transition-opacity duration-300">
         {item.label}
