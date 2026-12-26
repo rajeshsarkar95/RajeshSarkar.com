@@ -75,8 +75,15 @@ const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => {
 const reveal = (delay: string) => ({ "--delay": delay }) as CSSProperties;
 const useCountUp = (target: string, durationMs = 1400) => {
   const [display, setDisplay] = useState(target);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       setDisplay(target);
       return;
@@ -92,12 +99,12 @@ const useCountUp = (target: string, durationMs = 1400) => {
       setDisplay(`${Math.round(eased * numeric)}${suffix}`);
       if (progress < 1) raf = requestAnimationFrame(tick);
     };
-
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, durationMs]);
+  }, [target, durationMs, isMounted]);
   return display;
 };
+
 const CodeWindow = () => (
   <div
     className="cw-root relative w-full max-w-[520px] aspect-square"
@@ -120,7 +127,7 @@ const CodeWindow = () => (
       className="absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/[0.08] blur-[70px]"
     />
     <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-      {ORBIT_RINGS.map((ring, ri) => (
+      {ORBIT_RINGS.map((ring,ri)=>(
         <div key={ri} className="absolute inset-0 flex items-center justify-center">
           <div
             className="cw-ring-in relative"
@@ -241,8 +248,6 @@ const StatItem = ({ item }: { item: Stat }) => {
   );
 };
 
-/* -------------------------------- Section ------------------------------- */
-
 export default function HeroSection() {
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -346,10 +351,8 @@ export default function HeroSection() {
               ))}
             </div>
           </div>
-
           <div className="relative flex items-center justify-center [perspective:1000px] lg:justify-end">
             <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[520px] animate-float-slow motion-reduce:animate-none transition-transform duration-700 hover:[transform:rotateX(2deg)_rotateY(2deg)]">
-              <div className="absolute inset-[8%] rounded-full border border-[var(--accent)]/10" />
               <CodeWindow />
             </div>
           </div>
