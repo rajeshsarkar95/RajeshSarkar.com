@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type CSSProperties } from "react";
+import React, { useEffect,useState, type CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
 import { Sparkles } from "lucide-react";
@@ -25,12 +25,13 @@ interface OrbitRing {
 
 const STATS: Stat[] = [
   { number: "2+", label: "Years Exp."},
-  { number: "5+", label: "Projects"},
-  { number: "15+", label: "Technologies"},
+  { number: "6+", label: "Projects"},
+  { number: "100%", label: "Client Satisfaction"},
 ];
 
 const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
-const shortOrbitLabels: Record<string, string> = {
+
+const shortOrbitLabels: Record<string, string> ={
   "AWS (EC2, S3, Lambda)": "AWS",
   "ChatGPT (GPT-5.5)": "ChatGPT",
   "CI/CD Pipelines": "CI/CD",
@@ -43,14 +44,14 @@ const shortOrbitLabels: Record<string, string> = {
   "Gemini APIs": "Gemini",
 };
 
-const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) => (
+const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) =>(
   inventory.findIndex((item) => normalizeName(item.name) === normalizeName(skill.name)) === index
 ));
 
 const ringConfig = [
-  { size: 100, duration: 90 },
-  { size: 82, duration: 70 },
-  { size: 64, duration: 55, reverse: true },
+  { size: 100, duration:90},
+  { size: 82, duration:70},
+  { size: 64, duration: 55, reverse:true},
 ];
 
 const ORBIT_SLOT_COUNT = 13;
@@ -76,19 +77,17 @@ const useCountUp = (target: string, durationMs = 1400) => {
   const [display, setDisplay] = useState(target);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
       setDisplay(target);
       return;
     }
-
     setDisplay("0");
     const numeric = parseInt(target.replace(/\D/g, ""), 10) || 0;
     const suffix = target.replace(/\d/g, "");
     const start = performance.now();
     let raf = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / durationMs, 1);
+    const tick = (now: number) =>{
+      const progress = Math.min((now - start) / durationMs,1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(`${Math.round(eased * numeric)}${suffix}`);
       if (progress < 1) raf = requestAnimationFrame(tick);
@@ -97,7 +96,6 @@ const useCountUp = (target: string, durationMs = 1400) => {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [target, durationMs]);
-
   return display;
 };
 const CodeWindow = () => (
