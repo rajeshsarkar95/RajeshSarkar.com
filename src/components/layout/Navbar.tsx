@@ -3,7 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu01 } from "@untitledui/icons/Menu01";
+import { Moon02 } from "@untitledui/icons/Moon02";
+import { Sun } from "@untitledui/icons/Sun";
+import { XClose } from "@untitledui/icons/XClose";
 import { useTheme } from "@/hooks/useTheme";
 
 type NavLink = {
@@ -143,7 +146,7 @@ export default function Navbar(): JSX.Element {
                 }
                 className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
               >
-                {isDark ? <Moon size={16} /> : <Sun size={16} />}
+                {isDark ? <Moon02 size={16} /> : <Sun size={16} />}
               </button>
 
               <button
@@ -159,7 +162,7 @@ export default function Navbar(): JSX.Element {
                 aria-expanded={menuOpen}
                 className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] lg:hidden"
               >
-                {menuOpen ? <X size={18} /> : <Menu size={18} />}
+                {menuOpen ? <XClose size={18} /> : <Menu01 size={18} />}
               </button>
             </div>
           </div>

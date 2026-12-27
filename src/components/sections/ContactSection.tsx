@@ -188,12 +188,12 @@ export default function ContactSection() {
       />
 
       <div className="c-container">
-        <div className="reveal mb-10 text-center">
-          <span className="c-section-tag">06 — Contact</span>
-          <h2 id="contact-heading" className="c-section-title">
-            Let&apos;s <span className="c-gradient-text">Work Together</span>
-          </h2>
-          <p className="c-section-desc">Have a project in mind? I&apos;d love to hear about it.</p>
+        <div className="reveal mb-10 grid gap-4 border-b border-[var(--border)] pb-7 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <p className="section-kicker">Contact</p>
+            <h2 id="contact-heading" className="section-title">Let&apos;s work together.</h2>
+          </div>
+          <p className="max-w-md text-sm leading-6 text-[var(--text2)] md:col-span-4 md:text-right">Have a project or opportunity in mind? I&apos;d love to hear about it.</p>
         </div>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-14">
           <div className="reveal lg:col-span-2">

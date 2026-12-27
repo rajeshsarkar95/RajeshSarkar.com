@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import { Sparkles } from "lucide-react";
+import { MagicWand01 } from "@untitledui/icons/MagicWand01";
 import { chips, skills } from "@/data/portfolio";
 
 const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -57,7 +57,7 @@ export default function SkillsSection() {
               <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
                 {category.names.map((name) => {
                   const entry = skillInventory.find((skill) => normalizeName(skill.name) === normalizeName(name));
-                  const IconComponent = (entry?.icon ?? Sparkles) as ElementType;
+                  const IconComponent = (entry?.icon ?? MagicWand01) as ElementType;
                   return (
                     <div key={name} className="group flex min-h-10 items-center gap-2.5 border-b border-[var(--border)] py-2">
                       <IconComponent aria-hidden="true" style={{ color: entry?.color ?? "#8b84ff" }} className="h-3.5 w-3.5 shrink-0" />

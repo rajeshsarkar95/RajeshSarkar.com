@@ -1,4 +1,6 @@
-import { ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import { ArrowUpRight } from "@untitledui/icons/ArrowUpRight";
+import { Download01 } from "@untitledui/icons/Download01";
 import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
@@ -42,13 +44,15 @@ const shortOrbitLabels: Record<string, string> = {
 const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) =>
   inventory.findIndex((item) => normalizeName(item.name) === normalizeName(skill.name)) === index
 );
+
 const ringConfig = [
   { size: 100, duration: 90 },
   { size: 82, duration: 70 },
   { size: 64, duration: 55, reverse: true },
 ];
+
 const ORBIT_SLOT_COUNT = 13;
-const badgesByRing = ringConfig.map((_, ringIndex) =>
+const badgesByRing = ringConfig.map((_, ringIndex)=>
   uniqueSkills.filter((__, skillIndex) => skillIndex % ringConfig.length === ringIndex)
 );
 const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => ({
@@ -88,7 +92,9 @@ const OrbitVisual = () => (
                   >
                     <div className="cw-counter" style={{ animation: `${ring.reverse ? "cw-spin" : "cw-spin-rev"} ${ring.duration}s linear infinite` }}>
                       <span className="flex items-center whitespace-nowrap rounded-[0.9em] border border-[var(--border2)] bg-[var(--bg2)]/90 px-2 py-1 font-mono text-[var(--text2)] backdrop-blur" style={{ fontSize: "1.7cqw", gap: "0.45em" }}>
-                        <badge.icon aria-hidden="true" style={{ width: "1.15em", height: "1.15em", color: badge.color }} />
+                        <span aria-hidden="true" style={{ width: "1.15em", height: "1.15em", color: badge.color }}>
+                          {badge.label.slice(0, 1)}
+                        </span>
                         {badge.label}
                       </span>
                     </div>
@@ -161,7 +167,7 @@ export default function HeroSection() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
               <a href="/cv/Rajesh_Sarkar_CV.pdf" download className="c-btn-secondary">
-                <Download className="h-4 w-4" />
+                <Download01 className="h-4 w-4" />
                 Download resume
               </a>
               <a href="https://github.com/rajeshsarkar95" target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border2)] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]">

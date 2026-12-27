@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowUpRight, Github } from "lucide-react"
+import { ArrowUpRight } from "@untitledui/icons/ArrowUpRight"
+import { GitBranch01 } from "@untitledui/icons/GitBranch01"
 import { projects } from "@/data/portfolio"
 import type { Project } from "@/types"
 
@@ -47,7 +48,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             View project <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Repository for ${project.title}`} className="inline-flex items-center gap-1.5 text-xs text-[var(--text2)] transition hover:text-[var(--text)]">
-            <Github className="h-3.5 w-3.5" /> Repository
+            <GitBranch01 className="h-3.5 w-3.5" /> Repository
           </a>
         </div>
       </div>

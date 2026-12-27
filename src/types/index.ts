@@ -33,6 +33,9 @@ export interface Experience {
   company: string
   role: string
   period: string
+  duration?: string
+  employmentType?: string
+  location?: string
   points: string[]
 }
 

@@ -101,7 +101,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Roboto', 'DM Sans', 'Segoe UI', system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
@@ -125,10 +125,10 @@
 
 @layer components {
   .c-container {
-    @apply max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8;
+    @apply max-w-[1320px] mx-auto px-5 sm:px-6 lg:px-8;
   }
   .c-section {
-    @apply py-16 lg:py-20 relative z-10;
+    @apply py-14 lg:py-20 relative z-10;
   }
   .section-kicker {
     @apply mb-3 font-mono text-[10px] uppercase tracking-[0.22em];
