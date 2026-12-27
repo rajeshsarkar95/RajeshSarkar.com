@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { experiences } from '@/data/portfolio'
 
 const experienceMeta = [
@@ -8,13 +8,11 @@ const experienceMeta = [
 ]
 
 export default function ExperienceSection() {
-  const reduceMotion = useReducedMotion()
-
   return (
     <section id="experience" aria-labelledby="exp-heading" className="c-section overflow-hidden border-y border-[var(--border)] bg-[var(--bg)]">
       <div className="c-container">
         <motion.header
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.55 }}
@@ -32,7 +30,7 @@ export default function ExperienceSection() {
         <div role="list" aria-label="Work experience" className="relative">
           <div className="absolute bottom-8 left-[9px] top-8 hidden w-px bg-[var(--border)] md:block" aria-hidden="true">
             <motion.div
-              initial={reduceMotion ? false : { scaleY: 0 }}
+              initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 1.1, ease: 'easeOut' }}
@@ -44,10 +42,10 @@ export default function ExperienceSection() {
             <motion.article
               key={experience.id}
               role="listitem"
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.16 }}
-              transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.08 }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
               className="group relative grid gap-5 border-b border-[var(--border)] py-8 last:border-b-0 md:grid-cols-[190px_20px_minmax(0,1fr)] md:gap-6"
             >
               <div className="md:pt-1">
