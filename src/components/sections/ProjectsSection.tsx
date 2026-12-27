@@ -9,7 +9,6 @@ import type { Project } from "@/types"
 
 const FOCUS =
   "rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent2)]"
-
 const validUrl = (url?: string) => (url && url !== "#" ? url : undefined)
 
 function ProjectPreview({
@@ -39,7 +38,7 @@ function ProjectPreview({
 
       <div
         className={`relative overflow-hidden ${
-          featured ? "aspect-[16/9] lg:aspect-[16/8.8]" : "aspect-[16/10]"
+          featured ? "aspect-[16/10] lg:aspect-[16/9]" : "aspect-[16/10]"
         }`}
       >
         {project.gradient && (
@@ -63,7 +62,7 @@ function ProjectPreview({
                 ? "(max-width: 1023px) 100vw, 760px"
                 : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 640px"
             }
-            className="object-cover object-top"
+            className="h-full w-full object-contain object-top"
           />
         </motion.div>
         <div
@@ -117,9 +116,7 @@ function ProjectCard({
         aria-labelledby={titleId}
         whileHover={{ y: -4, transition: { duration: 0.28, ease: "easeOut" } }}
         className={`group h-full overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--bg3)] transition-[border-color,box-shadow] duration-500 hover:border-[color-mix(in_srgb,var(--accent2)_38%,var(--border))] hover:shadow-[0_28px_80px_-48px_var(--glow)] ${
-          featured
-            ? "lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,.55fr)]"
-            : "flex flex-col"
+          "flex flex-col"
         }`}
       >
         <div
