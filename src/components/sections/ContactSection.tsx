@@ -18,6 +18,7 @@ import type { ContactForm } from '@/types'
 
 const API_ENDPOINT = '/api/contact' 
 const MESSAGE_MAX = 1000
+const MESSAGE_MIN = 10
 const EMPTY_FORM: ContactForm = { name: '', email: '', subject: '', message: '' }
 const FIELD_ORDER: (keyof ContactForm)[] = ['name', 'email', 'subject', 'message']
 
@@ -72,7 +73,7 @@ function validate(data: ContactForm): Partial<ContactForm> {
   if (data.name.trim().length < 2) errors.name = 'Please enter your name (min 2 characters).'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Please enter a valid email address.'
   if (data.subject.trim().length < 3) errors.subject = 'Subject must be at least 3 characters.'
-  if (data.message.trim().length < MESSAGE_MAX) errors.message = `Message must be at least ${MESSAGE_MAX} characters.`
+  if (data.message.trim().length < MESSAGE_MIN) errors.message = `Message must be at least ${MESSAGE_MIN} characters.`
   return errors
 }
 
@@ -81,6 +82,7 @@ export default function ContactSection() {
   const [errors, setErrors] = useState<Partial<ContactForm>>({})
   const [submitting, setSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [whatsAppDeliveryFailed, setWhatsAppDeliveryFailed] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [copied, setCopied] = useState(false)
   const [honeypot, setHoneypot] = useState('') 
@@ -109,8 +111,9 @@ export default function ContactSection() {
     setErrors((er) => ({ ...er, [name]: fieldError }))
   }
 
-  const showSuccess = useCallback(() => {
+  const showSuccess = useCallback((notificationFailed = false) => {
     setSuccess(true)
+    setWhatsAppDeliveryFailed(notificationFailed)
     setForm(EMPTY_FORM)
     setErrors({})
     clearTimeout(successTimer.current)
@@ -153,7 +156,7 @@ export default function ContactSection() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
-      showSuccess()
+      showSuccess(data.whatsappStatus === 'failed')
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         setSubmitError('The request timed out. Please check your connection and try again.')
@@ -447,7 +450,9 @@ export default function ContactSection() {
                       }}
                     >
                       <FiCheckCircle size={18} aria-hidden="true" className="flex-shrink-0" />
-                      Message sent! I&apos;ll get back to you within 24 hours.
+                      {whatsAppDeliveryFailed
+                        ? 'Your message was saved, but the WhatsApp notification could not be sent.'
+                        : 'Message sent! I&apos;ll get back to you within 24 hours.'}
                     </div>
                   )}
                 </div>

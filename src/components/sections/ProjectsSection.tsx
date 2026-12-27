@@ -253,7 +253,6 @@ export default function ProjectsSection() {
             </p>
           </div>
         </motion.header>
-
           <motion.ul
             aria-label="Portfolio projects"
             className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-6"

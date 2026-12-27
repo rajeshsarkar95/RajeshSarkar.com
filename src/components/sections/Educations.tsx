@@ -138,7 +138,7 @@ export default function EducationSection() {
         .edu-card:hover{border-color:var(--accent)}
         .edu-current{border-top:3px solid var(--accent)}
         .edu-bar{height:4px;border-radius:999px;background:var(--border);overflow:hidden}
-        .edu-bar > i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+        .edu-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
         .edu-card{overflow-wrap:anywhere}
         .edu-line{position:absolute;left:14px;top:8px;bottom:8px;width:1px;background:var(--border)}
         @media (min-width:640px){.edu-line{left:22px}}

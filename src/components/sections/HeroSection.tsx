@@ -84,11 +84,13 @@ const OrbitVisual = () => (
               {ring.badges.map((badge) => {
                 const rad = (badge.angle * Math.PI) / 180;
                 const BadgeIcon = badge.icon;
+                const left = (50 + 50 * Math.cos(rad)).toFixed(4);
+                const top = (50 + 50 * Math.sin(rad)).toFixed(4);
                 return (
                   <div
                     key={badge.label}
                     className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: `${50 + 50 * Math.cos(rad)}%`, top: `${50 + 50 * Math.sin(rad)}%` }}
+                    style={{ left: `${left}%`, top: `${top}%` }}
                   >
                     <div className="cw-counter" style={{ animation: `${ring.reverse ? "cw-spin" : "cw-spin-rev"} ${ring.duration}s linear infinite` }}>
                       <span className="flex items-center whitespace-nowrap rounded-[0.9em] border border-[var(--border2)] bg-[var(--bg2)]/90 px-2 py-1 font-mono text-[var(--text2)] backdrop-blur" style={{ fontSize: "1.7cqw", gap: "0.45em" }}>
