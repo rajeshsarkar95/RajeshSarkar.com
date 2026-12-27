@@ -16,7 +16,7 @@ const NAV_LINKS: NavLink[] = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#Education" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -89,7 +89,7 @@ export default function Navbar(): JSX.Element {
         ].join(" ")}
       >
         <div className="c-container">
-          <div className="flex h-[72px] items-center justify-between">
+          <div className="flex h-16 items-center justify-between">
             <button
               onClick={() => (router.pathname === "/" ? scrollToSection("#hero") : void router.push("/"))}
               aria-label="Go to top"
@@ -169,9 +169,9 @@ export default function Navbar(): JSX.Element {
         <div
           role="navigation"
           aria-label="Mobile navigation"
-          className="fixed top-[72px] left-0 right-0 z-40 bg-[var(--bg2)] border-b border-[var(--border)] backdrop-blur-xl lg:hidden"
+          className="fixed top-16 left-0 right-0 z-40 bg-[var(--bg2)] border-b border-[var(--border)] backdrop-blur-xl lg:hidden"
         >
-          <ul className="flex flex-col gap-1 p-5 list-none">
+          <ul className="flex flex-col gap-1 p-3 list-none">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <button

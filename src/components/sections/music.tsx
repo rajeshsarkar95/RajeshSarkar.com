@@ -62,7 +62,6 @@ export default function MusicGrid() {
   const [duration, setDuration] = useState(0);
   const playerRef = useRef<any>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
   const activeTrack = TRACKS.find((track) => track.id === activeId) ?? null;
   const filteredTracks = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -88,7 +87,6 @@ export default function MusicGrid() {
       }
       return;
     }
-
     const containerId = `premium-yt-player-${activeTrack.id}`;
     const createPlayer = () => {
       // @ts-ignore YouTube IFrame API is loaded dynamically.

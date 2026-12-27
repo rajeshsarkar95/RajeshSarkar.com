@@ -247,7 +247,6 @@ export default function ImageGallery(): JSX.Element {
     const [mounted, setMounted] = useState<boolean>(false);
 
     useEffect(() => setMounted(true), []);
-
     const filtered = useMemo<GalleryImage[]>(
         () => activeTag === "All" ? IMAGES : IMAGES.filter((i) => i.tag === activeTag),
         [activeTag]

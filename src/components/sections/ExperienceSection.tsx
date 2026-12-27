@@ -7,7 +7,7 @@ const experienceMeta = [
   { short: 'ST', technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive UI'] },
 ]
 
-export default function ExperienceSection() {
+export default function ExperienceSection(){
   return (
     <section id="experience" aria-labelledby="exp-heading" className="c-section overflow-hidden border-y border-[var(--border)] bg-[var(--bg2)]/40">
       <div className="c-container">
@@ -16,7 +16,7 @@ export default function ExperienceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.55 }}
-          className="mb-14 grid gap-5 md:grid-cols-12 md:items-end"
+          className="mb-10 grid gap-4 md:grid-cols-12 md:items-end"
         >
           <div className="md:col-span-7">
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">Professional journey</p>

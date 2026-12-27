@@ -188,7 +188,7 @@ export default function ContactSection() {
       />
 
       <div className="c-container">
-        <div className="reveal mb-16 text-center">
+        <div className="reveal mb-10 text-center">
           <span className="c-section-tag">06 — Contact</span>
           <h2 id="contact-heading" className="c-section-title">
             Let&apos;s <span className="c-gradient-text">Work Together</span>

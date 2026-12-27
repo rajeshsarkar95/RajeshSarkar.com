@@ -125,10 +125,25 @@
 
 @layer components {
   .c-container {
-    @apply max-w-6xl mx-auto px-6;
+    @apply max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-8;
   }
   .c-section {
-    @apply py-24 relative z-10;
+    @apply py-16 lg:py-20 relative z-10;
+  }
+  .section-kicker {
+    @apply mb-3 font-mono text-[10px] uppercase tracking-[0.22em];
+    color: var(--accent2);
+  }
+  .section-title {
+    @apply font-syne text-3xl sm:text-5xl font-bold tracking-[-0.035em];
+    color: var(--text);
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 65% at 68% 45%, black 0%, transparent 72%);
   }
   .c-section-tag {
     font-family: 'JetBrains Mono', monospace;
@@ -136,7 +151,7 @@
     color: var(--accent2);
   }
   .c-section-title {
-    @apply font-syne text-4xl md:text-5xl font-black tracking-[-1.5px] mb-4;
+    @apply font-syne text-4xl md:text-5xl font-black tracking-[-1.5px] mb-3;
   }
   .c-section-desc {
     @apply text-base max-w-xl mx-auto leading-relaxed;

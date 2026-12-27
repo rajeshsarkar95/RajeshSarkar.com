@@ -30,7 +30,7 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer role="contentinfo" className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)] py-10">
+    <footer role="contentinfo" className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)] py-8">
       <div className="c-container">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>

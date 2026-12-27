@@ -145,7 +145,7 @@ export default function EducationSection() {
       `}</style>
 
       <div className="c-container">
-        <div className="text-center mb-10 sm:mb-14 reveal">
+        <div className="text-center mb-8 sm:mb-10 reveal">
           <h2 id="edu-heading" className="c-section-title">
             My <span className="c-gradient-text">Education</span>
           </h2>
@@ -155,7 +155,7 @@ export default function EducationSection() {
         </div>
 
         {/* Stats strip */}
-        <div className="max-w-[800px] mx-auto mb-12 sm:mb-16 reveal">
+        <div className="mx-auto mb-10 max-w-5xl reveal">
           <div
             className="grid grid-cols-2 sm:grid-cols-4 gap-px rounded-[.875rem] overflow-hidden border border-[var(--border)]"
             style={{ background: 'var(--border)' }}

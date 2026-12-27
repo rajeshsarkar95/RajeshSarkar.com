@@ -14,7 +14,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
 }) => {
     return (
         <section
-            className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--bg2)]/35 py-14 sm:py-20 lg:py-28"
+            className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--bg2)]/35 py-16 lg:py-20"
             aria-labelledby="services-heading"
         >
             <div
@@ -32,7 +32,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 aria-hidden="true"
             />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="c-container relative z-10">
                 <SectionHeader title={title} subtitle={subtitle} />
 
                 <div
@@ -46,7 +46,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                         </div>
                     ))}
                 </div>
-                <div className="mt-12 border-t border-[var(--border)] px-4 pt-8 text-center sm:mt-16 sm:px-0">
+                <div className="mt-8 border-t border-[var(--border)] pt-6 text-center">
                     <p className="text-sm text-[var(--text2)]">
                         Need something not listed above?{" "}
                         <a
