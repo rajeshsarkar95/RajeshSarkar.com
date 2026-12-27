@@ -51,7 +51,6 @@ const ringConfig = [
   { size: 64, duration: 55, reverse: true },
 ];
 
-const ORBIT_SLOT_COUNT = 13;
 const badgesByRing = ringConfig.map((_, ringIndex)=>
   uniqueSkills.filter((__, skillIndex) => skillIndex % ringConfig.length === ringIndex)
 );
@@ -61,7 +60,7 @@ const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => ({
     label: shortOrbitLabels[skill.name] ?? skill.name,
     icon: skill.icon ?? Sparkles,
     color: skill.color ?? "#a1a1aa",
-    angle: -90 + (360 * badgeIndex) / ORBIT_SLOT_COUNT,
+    angle: -90 + (360 * badgeIndex) / badgesByRing[ringIndex].length,
   })),
 }));
 
@@ -84,6 +83,7 @@ const OrbitVisual = () => (
             <div className="cw-ring absolute inset-0" style={{ animation: `${ring.reverse ? "cw-spin-rev" : "cw-spin"} ${ring.duration}s linear infinite` }}>
               {ring.badges.map((badge) => {
                 const rad = (badge.angle * Math.PI) / 180;
+                const BadgeIcon = badge.icon;
                 return (
                   <div
                     key={badge.label}
@@ -92,8 +92,8 @@ const OrbitVisual = () => (
                   >
                     <div className="cw-counter" style={{ animation: `${ring.reverse ? "cw-spin" : "cw-spin-rev"} ${ring.duration}s linear infinite` }}>
                       <span className="flex items-center whitespace-nowrap rounded-[0.9em] border border-[var(--border2)] bg-[var(--bg2)]/90 px-2 py-1 font-mono text-[var(--text2)] backdrop-blur" style={{ fontSize: "1.7cqw", gap: "0.45em" }}>
-                        <span aria-hidden="true" style={{ width: "1.15em", height: "1.15em", color: badge.color }}>
-                          {badge.label.slice(0, 1)}
+                        <span aria-hidden="true" className="flex items-center justify-center" style={{ width: "1.15em", height: "1.15em", color: badge.color }}>
+                          <BadgeIcon className="h-full w-full" />
                         </span>
                         {badge.label}
                       </span>

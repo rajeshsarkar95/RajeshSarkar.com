@@ -1,6 +1,7 @@
 import type { Skill, Project, Experience, Certification, Chip } from '@/types'
-import { Boxes, GitBranch, MessageSquare, Sparkles } from 'lucide-react'
+import { Boxes, GitBranch, Sparkles } from 'lucide-react'
 import { FaAws } from "react-icons/fa";
+import { PiOpenAiLogo } from "react-icons/pi";
 
 import {
   SiJavascript,
@@ -46,7 +47,7 @@ export const skills: Skill[] = [
   { name: 'Redux', pct: 78, icon: SiRedux, color: '#764ABC', desc: 'It is commonly used with React for managing global state such as user authentication, cart data, and application settings.' },
   { name: 'AWS (EC2, S3, Lambda)', pct: 70, icon: FaAws, color: '#FF9900', desc: 'AWS (Amazon Web Services) is a cloud platform that provides services for hosting, storing, and running applications.' },
   { name: 'Claude AI', pct: 60, icon: Sparkles, color: '#D97757', desc: 'Claude is a generative AI assistant developed by Anthropic. It can understand natural language and help with tasks such as coding, content generation, analysis, and problem-solving' },
-  { name: 'ChatGPT (GPT-5.5)', pct: 50, icon: MessageSquare, color: '#10A37F', desc: 'AI Assistant' },
+  { name: 'ChatGPT (GPT-5.5)', pct: 50, icon: PiOpenAiLogo, color: '#10A37F', desc: 'AI Assistant' },
   { name: 'Postman', pct: 70, icon: SiPostman, color: '#FF6C37', desc: '“Postman is a tool used to develop, test, and debug APIs by sending HTTP requests and checking their responses.' },
   { name: 'S3', pct: 50, icon: Boxes, color: '#FF9900', desc: 'Amazon S3 (Simple Storage Service) is a cloud-based object storage service provided by AWS.' },
   { name: 'CI/CD', pct: 60, icon: GitBranch, color: '#F05032', desc: '“CI/CD is a development practice that automates the process of building, testing, and deploying applications, helping teams release software faster and more reliably' },
@@ -54,7 +55,7 @@ export const skills: Skill[] = [
   { name: 'Git', pct: 80, icon: SiGit, color: '#F05032', desc: 'Git is a distributed version control system that helps developers track code changes, manage versions, create branches, and collaborate on projects'},
   { name: 'Vercel', pct: 80, icon: SiVercel, color: '#FFFFFF', desc: 'Vercel is a cloud platform for deploying and hosting web applications. It is especially optimized for Next.js and provides features like automatic deployments, serverless functions, and fast global delivery' },
   { name: 'MySQL', pct: 40, icon: SiMysql, color: '#4479A1', desc: 'MySQL is a relational database management system that stores structured data in tables and uses SQL to create, read, update, and delete data.' },
-  { name: 'OpenAI APIs', pct: 60, icon: SiMysql, color: '#FFFFFF', desc: 'OpenAI APIs allow developers to integrate OpenAI models into their applications. They can be used to build AI-powered features such as chatbots, assistants, content generation, and automation.' },
+  { name: 'OpenAI APIs', pct: 60, icon: PiOpenAiLogo, color: '#FFFFFF', desc: 'OpenAI APIs allow developers to integrate OpenAI models into their applications. They can be used to build AI-powered features such as chatbots, assistants, content generation, and automation.' },
   { name: 'Gemini APIs', pct: 60, icon: SiGooglegemini, color: '#8E75B2', desc: 'Gemini APIs allow developers to integrate Google’s Gemini AI models into applications and build AI-powered features such as chatbots, content generation, code assistance, and multimodal applications' },
   { name: 'Socket.IO', pct: 60, icon: SiSocketdotio, color: '#FFFFFF', desc: 'Socket.IO is a library that enables real-time, bidirectional communication between the client and server. It is commonly used for applications like real-time chat, notifications, and live updates' },
   { name: 'Cloudinary', pct: 70, icon: SiCloudinary, color: '#3448C5', desc: '“Cloudinary is a cloud-based media management service used to store, optimize, transform, and deliver images and videos efficiently in web applications.' },
