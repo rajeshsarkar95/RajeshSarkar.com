@@ -11,10 +11,9 @@ interface Message {
   role: "user" | "ai";
   text: string;
 }
-
 export default function GeminiChatButton({
   defaultPrompt = "",
-}: GeminiChatButtonProps) {
+}: GeminiChatButtonProps){
   const [isOpen, setIsOpen] = useState(false);
   const [prompt, setPrompt] = useState(defaultPrompt);
   const [loading, setLoading] = useState(false);

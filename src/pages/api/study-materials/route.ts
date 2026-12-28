@@ -26,10 +26,8 @@ export async function GET(request: Request) {
     page,
     pageSize,
   };
-
   return NextResponse.json(body);
 }
-
 export async function POST(request: Request) {
   // TODO: require an authenticated admin session before accepting uploads.
   const formData = await request.formData();
