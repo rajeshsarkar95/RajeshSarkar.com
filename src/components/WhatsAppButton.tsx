@@ -6,7 +6,6 @@ import { MessageSquare, X, Send, Bot, Sparkles, User } from "lucide-react";
 interface GeminiChatButtonProps {
   defaultPrompt?: string;
 }
-
 interface Message {
   role: "user" | "ai";
   text: string;
@@ -23,7 +22,7 @@ export default function GeminiChatButton({
       text: "Hi 👋 I am Rajesh's AI assistant. Ask me about projects, skills, experience, or anything about this portfolio.",
     },
   ]);
-  const chatRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     chatRef.current?.scrollTo({
@@ -38,7 +37,6 @@ export default function GeminiChatButton({
     if (!prompt.trim() || loading) return;
 
     const userMessage = prompt;
-
     setMessages((prev) => [
       ...prev,
       {
@@ -60,9 +58,7 @@ export default function GeminiChatButton({
           prompt: userMessage,
         }),
       });
-
       const data = await res.json();
-
       setMessages((prev) => [
         ...prev,
         {
@@ -133,7 +129,6 @@ export default function GeminiChatButton({
             animate-in fade-in slide-in-from-bottom-4 duration-300
           "
         >
-          {/* Glassmorphic Header */}
           <div
             className="
               px-5 py-4
@@ -147,7 +142,6 @@ export default function GeminiChatButton({
                 <Sparkles className="w-5 h-5 text-blue-400" />
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-950 rounded-full" />
               </div>
-
               <div>
                 <h2 className="text-white font-semibold text-sm tracking-wide">
                   {"Rajesh's Assistant"}
@@ -155,7 +149,6 @@ export default function GeminiChatButton({
                 <p className="text-xs text-slate-400">Powered by Gemini AI</p>
               </div>
             </div>
-
             <button
               onClick={() => setIsOpen(false)}
               className="text-slate-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-slate-800/50"
@@ -178,9 +171,8 @@ export default function GeminiChatButton({
             {messages.map((msg, index) => (
               <div
                 key={index}
-                className={`flex gap-2.5 items-end ${
-                  msg.role === "user" ? "justify-end" : "justify-start"
-                }`}
+                className={`flex gap-2.5 items-end ${msg.role === "user" ? "justify-end" : "justify-start"
+                  }`}
               >
                 {msg.role === "ai" && (
                   <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 mb-1">
@@ -196,10 +188,9 @@ export default function GeminiChatButton({
                     text-sm
                     leading-relaxed
                     shadow-sm
-                    ${
-                      msg.role === "user"
-                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-br-xs"
-                        : "bg-slate-900/90 border border-slate-800 text-slate-200 rounded-bl-xs"
+                    ${msg.role === "user"
+                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-br-xs"
+                      : "bg-slate-900/90 border border-slate-800 text-slate-200 rounded-bl-xs"
                     }
                   `}
                 >
@@ -227,7 +218,7 @@ export default function GeminiChatButton({
             )}
           </div>
 
-          
+
           <form
             onSubmit={handleAskGemini}
             className="
@@ -257,7 +248,6 @@ export default function GeminiChatButton({
                 transition-all
               "
             />
-
             <button
               type="submit"
               disabled={loading || !prompt.trim()}

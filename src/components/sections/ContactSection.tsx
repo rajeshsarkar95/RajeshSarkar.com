@@ -45,7 +45,7 @@ const LINKS: ContactLink[] = [
   {
     label: 'LinkedIn',
     value: 'Rajesh Sarkar',
-    href: 'https://www.linkedin.com/in/rajesh-sarkar-9777b0302/',
+    href: 'https://linkedin.com/in/rajesh-sarkar-9777b030',
     icon: FiLinkedin,
     bg: 'rgba(56,189,248,0.14)',
     color: '#38bdf8',

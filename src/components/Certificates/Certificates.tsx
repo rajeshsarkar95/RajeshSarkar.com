@@ -456,9 +456,9 @@ export default function Certificates(){
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
               <BadgeCheck className="h-3.5 w-3.5" /> Verified Credentials
             </span>
-            <h2 className="font-serif text-4xl font-semibold tracking-tight text-[#161B22] dark:text-[#F5F3EE] sm:text-5xl">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161B22] dark:text-[#F5F3EE] sm:text-5xl">
               Certificates &amp; Achievements
-            </h2>
+            </h1>
             <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
               A record of the certifications, competitions, and milestones behind the work —
               each one verifiable, each one earned.

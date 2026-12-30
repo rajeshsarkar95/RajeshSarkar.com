@@ -1,6 +1,6 @@
-import type { AppProps } from 'next/app'
-import '@/styles/globals.css'
-import Navbar from '@/components/layout/Navbar'
+import type { AppProps } from "next/app";
+import Navbar from "@/components/layout/Navbar";
+import "@/styles/globals.css";
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
@@ -8,5 +8,5 @@ export default function App({ Component, pageProps }: AppProps) {
       <Navbar />
       <Component {...pageProps} />
     </>
-  )
+  );
 }

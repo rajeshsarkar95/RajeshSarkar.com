@@ -2,6 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  async redirects() {
+    return [
+      {
+        source: "/imagesgalary",
+        destination: "/gallery",
+        permanent: true,
+      },
+    ];
+  },
+
   images: {
     remotePatterns: [
       {

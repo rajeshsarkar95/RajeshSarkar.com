@@ -245,7 +245,6 @@ export const studyMaterials: StudyMaterial[] = [
     updatedAt: "2025-06-11T09:00:00.000Z",
   },
 ];
-
 export const categorySummaries: CategorySummary[] = ([
   { name: "JavaScript", count: 1, description: "Language fundamentals to advanced runtime behavior." },
   { name: "React", count: 1, description: "Component patterns, hooks, and rendering." },
@@ -256,11 +255,10 @@ export const categorySummaries: CategorySummary[] = ([
   { name: "DSA", count: 2, description: "Patterns, complexity, and practice problems." },
   { name: "AI/ML", count: 1, description: "Foundational machine learning concepts." },
   { name: "Interview Preparation", count: 2, description: "Behavioral and system design prep." },
- ] satisfies CategorySummary[]).map((c) => ({
+ ] satisfies CategorySummary[]).map((c)=>({
   ...c,
-  count: studyMaterials.filter((m) => m.category === c.name).length,
+  count: studyMaterials.filter((m)=> m.category === c.name).length,
 }));
-
 export const technologies = Array.from(
   new Set(studyMaterials.map((m) => m.technology))
 ).sort();

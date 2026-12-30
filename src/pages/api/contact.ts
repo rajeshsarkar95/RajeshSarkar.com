@@ -11,13 +11,13 @@ type Submission = ContactForm & {
 };
 
 type ApiResponse =
-  | { success: true; whatsappStatus: "sent" | "failed" }
+  | { success: true; whatsappStatus: "sent" | "failed"}
   | { success: false; error: string };
 
 function isContactForm(value: unknown): value is ContactForm {
   if (!value || typeof value !== "object") return false;
 
-  const form = value as Record<string, unknown>;
+  const form = value as Record<string,unknown>;
   return (
     typeof form.name === "string" &&
     typeof form.email === "string" &&
@@ -26,7 +26,7 @@ function isContactForm(value: unknown): value is ContactForm {
   );
 }
 
-function validate(form: ContactForm) {
+function validate(form:ContactForm){
   const name = form.name.trim();
   const email = form.email.trim();
   const subject = form.subject.trim();
@@ -36,7 +36,7 @@ function validate(form: ContactForm) {
     name.length >= 2 &&
     name.length <= 100 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
-    email.length <= 254 &&
+    email.length   <= 254 &&
     subject.length >= 3 &&
     subject.length <= 150 &&
     message.length >= MIN_MESSAGE_LENGTH &&
@@ -44,10 +44,11 @@ function validate(form: ContactForm) {
   );
 }
 
-async function sendWhatsAppNotification(form: ContactForm) {
+async function sendWhatsAppNotification(form: ContactForm){
   const accessToken = process.env.WA_ACCESS_TOKEN;
   const phoneNumberId = process.env.WA_PHONE_NUMBER_ID;
-  if (!accessToken || !phoneNumberId) {
+
+  if (!accessToken || !phoneNumberId){
     console.error("WhatsApp notification is not configured.");
     return false;
   }
@@ -57,6 +58,7 @@ async function sendWhatsAppNotification(form: ContactForm) {
     console.error("WhatsApp recipient number is missing or invalid.");
     return false;
   }
+
   const text = [
     "New contact form submission",
     `Name: ${form.name.trim()}`,
@@ -70,7 +72,7 @@ async function sendWhatsAppNotification(form: ContactForm) {
       `https://graph.facebook.com/v27.0/${phoneNumberId}/messages`,
       {
         method: "POST",
-        headers: {
+        headers:{
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
         },
@@ -83,7 +85,6 @@ async function sendWhatsAppNotification(form: ContactForm) {
         signal: AbortSignal.timeout(8000),
       }
     );
-
     if (!response.ok) {
       console.error(`WhatsApp notification failed with status ${response.status}.`);
       return false;
@@ -94,7 +95,6 @@ async function sendWhatsAppNotification(form: ContactForm) {
     return false;
   }
 }
-
 export const config = {
   api: {
     bodyParser: {
@@ -102,7 +102,6 @@ export const config = {
     },
   },
 };
-
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<ApiResponse>
@@ -127,7 +126,6 @@ export default async function handler(
   if (!validate(form)) {
     return res.status(400).json({ success: false, error: "Please check the submitted fields." });
   }
-
   try {
     const client = await getMongoClient();
     const database = client.db(process.env.MONGODB_DB || "portfolio");
@@ -137,12 +135,11 @@ export default async function handler(
       createdAt: new Date(),
       whatsappStatus: "failed",
     });
-
     const whatsappStatus = (await sendWhatsAppNotification(form)) ? "sent" : "failed";
     try {
       await submissions.updateOne(
-        { _id: inserted.insertedId },
-        { $set: { whatsappStatus } }
+        { _id: inserted.insertedId},
+        { $set: { whatsappStatus }}
       );
     } catch (error) {
       console.error("Failed to update WhatsApp notification status.", error);

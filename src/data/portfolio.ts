@@ -235,6 +235,7 @@ export const experiences: Experience[] = [
     ],
   },
 ]
+
 export const certifications: Certification[] = [
   { id: 'c1', icon: '🎯', color: 'rgba(108,99,255,0.15)', iconColor: '#6c63ff', title: 'Meta Front-End Developer', issuer: 'Meta / Coursera', date: '2023' },
   { id: 'c2', icon: '☁️', color: 'rgba(56,189,248,0.15)', iconColor: '#38bdf8', title: 'AWS Certified Cloud Practitioner', issuer: 'Amazon Web Services', date: '2023' },

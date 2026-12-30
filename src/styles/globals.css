@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
-
-
-
 @layer components {
   .reveal-item {
     opacity: 0;
@@ -97,11 +93,9 @@
 }
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
   body {
-    font-family: 'Roboto', 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-roboto), var(--font-dm-sans), 'Segoe UI', system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.65;
@@ -115,7 +109,7 @@
   button { cursor: pointer; }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'Syne', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-syne), 'Segoe UI', system-ui, sans-serif;
     line-height: 1.15;
   }
   ::-webkit-scrollbar { width: 6px; }
@@ -146,7 +140,7 @@
     mask-image: radial-gradient(ellipse 70% 65% at 68% 45%, black 0%, transparent 72%);
   }
   .c-section-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-jetbrains-mono), monospace;
     @apply block text-xs tracking-[2px] uppercase mb-3;
     color: var(--accent2);
   }
@@ -245,7 +239,7 @@
     background: var(--surface);
     border: 1px solid var(--border2);
     color: var(--text);
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
   }
   .c-input::placeholder { color: var(--text3); }
   .c-input:focus {
@@ -273,9 +267,9 @@
 
 /* ── Utility classes ──────────────────────────────────────── */
 @layer utilities {
-  .font-syne  { font-family: 'Syne', 'Segoe UI', system-ui, sans-serif; }
-  .font-dm    { font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; }
-  .font-mono  { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; }
+  .font-syne  { font-family: var(--font-syne), 'Segoe UI', system-ui, sans-serif; }
+  .font-dm    { font-family: var(--font-dm-sans), system-ui, sans-serif; }
+  .font-mono  { font-family: var(--font-jetbrains-mono), 'Fira Code', 'Consolas', monospace; }
 
   /* CSS variable bridges */
   .bg-theme         { background: var(--bg); }

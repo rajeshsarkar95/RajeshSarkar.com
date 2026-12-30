@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useRouter } from "next/router";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Menu01 } from "@untitledui/icons/Menu01";
 import { Moon02 } from "@untitledui/icons/Moon02";
@@ -25,7 +25,7 @@ const NAV_LINKS: NavLink[] = [
 
 const PAGE_LINKS: NavLink[] = [
   { label: "Music", href: "/music" },
-  { label: "Gallery", href: "/imagesgalary" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Certificates", href: "/certificate" },
 ];
 
@@ -37,6 +37,7 @@ function scrollToSection(href: string): void {
 export default function Navbar(): JSX.Element {
   const { isDark, toggleTheme } = useTheme();
   const router = useRouter();
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState("#about");
@@ -70,7 +71,7 @@ export default function Navbar(): JSX.Element {
   const handleNav = useCallback((href: string): void => {
     setMenuOpen(false);
     if (href.startsWith("#")) {
-      if (router.pathname === "/") {
+      if (pathname === "/") {
         scrollToSection(href);
       } else {
         void router.push(`/${href}`);
@@ -78,7 +79,7 @@ export default function Navbar(): JSX.Element {
     } else {
       void router.push(href);
     }
-  }, [router]);
+  }, [pathname, router]);
   return (
     <>
       <nav
@@ -94,7 +95,7 @@ export default function Navbar(): JSX.Element {
         <div className="c-container">
           <div className="flex h-16 items-center justify-between">
             <button
-              onClick={() => (router.pathname === "/" ? scrollToSection("#hero") : void router.push("/"))}
+              onClick={() => (pathname === "/" ? scrollToSection("#hero") : void router.push("/"))}
               aria-label="Go to top"
               className="font-syne text-lg font-bold tracking-tight text-[var(--text)]"
             >
@@ -121,7 +122,7 @@ export default function Navbar(): JSX.Element {
                   <button
                     onClick={() => handleNav(link.href)}
                     className={`relative rounded-full px-2 py-2 text-[12px] font-medium transition ${
-                      router.pathname === link.href ? "text-[var(--accent)]" : "text-[var(--text2)] hover:text-[var(--text)]"
+                      pathname === link.href ? "text-[var(--accent)]" : "text-[var(--text2)] hover:text-[var(--text)]"
                     }`}
                   >
                     {link.label}
@@ -193,7 +194,7 @@ export default function Navbar(): JSX.Element {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className={`block rounded-lg border border-[var(--border)] px-4 py-3 text-sm font-medium ${
-                    router.pathname === link.href ? "bg-[var(--surface)] text-[var(--accent)]" : "text-[var(--text2)]"
+                    pathname === link.href ? "bg-[var(--surface)] text-[var(--accent)]" : "text-[var(--text2)]"
                   }`}
                 >
                   {link.label}

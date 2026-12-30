@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://prorajeshsarkar.vercel.app/sitemap.xml
