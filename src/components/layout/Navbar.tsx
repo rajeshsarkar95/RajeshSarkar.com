@@ -15,15 +15,15 @@ type NavLink = {
 };
 
 const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
 ];
 
 const PAGE_LINKS: NavLink[] = [
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
   { label: "Music", href: "/music" },
   { label: "Gallery", href: "/gallery" },
   { label: "Certificates", href: "/certificate" },

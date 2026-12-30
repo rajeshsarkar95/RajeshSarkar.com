@@ -176,7 +176,7 @@ export default function HeroSection() {
             </h1>
 
             <h2 className="reveal-item mt-4 font-syne text-[clamp(1.35rem,3.2vw,2.25rem)] font-semibold leading-tight tracking-[-0.04em] text-[var(--text2)]" style={{ "--delay": "0.22s" } as CSSProperties}>
-              <span className="bg-gradient-to-r from-[#a78bfa] to-[#67e8f9] bg-clip-text text-transparent">MERN Stack Specialist</span>
+              Full Stack <span className="bg-gradient-to-r from-[#a78bfa] to-[#67e8f9] bg-clip-text text-transparent">Software Engineer</span>
             </h2>
 
             <p className="reveal-item mt-5 max-w-2xl text-base leading-7 text-[var(--text2)] sm:text-lg sm:leading-8" style={{ "--delay": "0.28s" } as CSSProperties}>

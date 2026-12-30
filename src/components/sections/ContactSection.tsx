@@ -60,7 +60,7 @@ const LINKS: ContactLink[] = [
   },
   {
     label: 'Location',
-    value: 'Uttar Pradesh, India',
+    value: 'Mohali, Punjab, India',
     href: null,
     icon: FiMapPin,
     bg: 'rgba(52,211,153,0.14)',
