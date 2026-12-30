@@ -2,12 +2,9 @@ import { certifications } from '@/data/portfolio'
 
 export default function CertificationsSection() {
   return (
-    <section id="certifications" aria-labelledby="cert-heading" className="c-section bg-[var(--bg2)]">
+    <section id="certifications" aria-label="Certifications" className="c-section bg-[var(--bg2)]">
       <div className="c-container">
         <div className="text-center mb-10 reveal">
-          <h2 id="cert-heading" className="c-section-title">
-            Learning &amp; <span className="c-gradient-text">Credentials</span>
-          </h2>
           <p className="c-section-desc">Continuous learning through recognised certifications and courses.</p>
         </div>
         <div

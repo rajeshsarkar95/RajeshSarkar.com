@@ -69,7 +69,7 @@ const badgesByRing = ringConfig.map((_, ringIndex) =>
 );
 const ORBIT_RINGS: OrbitRing[] = ringConfig.map((ring, ringIndex) => ({
   ...ring,
-  badges: badgesByRing[ringIndex].map((skill, badgeIndex) => ({
+  badges: badgesByRing[ringIndex].map((skill, badgeIndex)=>({
     label: shortOrbitLabels[skill.name] ?? skill.name,
     icon: skill.icon ?? Sparkles,
     color: skill.color ?? "#a1a1aa",
@@ -176,7 +176,7 @@ export default function HeroSection() {
             </h1>
 
             <h2 className="reveal-item mt-4 font-syne text-[clamp(1.35rem,3.2vw,2.25rem)] font-semibold leading-tight tracking-[-0.04em] text-[var(--text2)]" style={{ "--delay": "0.22s" } as CSSProperties}>
-              Full Stack <span className="bg-gradient-to-r from-[#a78bfa] to-[#67e8f9] bg-clip-text text-transparent">Software Engineer</span>
+              <span className="bg-gradient-to-r from-[#a78bfa] to-[#67e8f9] bg-clip-text text-transparent">MERN Stack Specialist</span>
             </h2>
 
             <p className="reveal-item mt-5 max-w-2xl text-base leading-7 text-[var(--text2)] sm:text-lg sm:leading-8" style={{ "--delay": "0.28s" } as CSSProperties}>
