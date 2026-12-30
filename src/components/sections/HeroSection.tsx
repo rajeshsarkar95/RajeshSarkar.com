@@ -59,9 +59,9 @@ const uniqueSkills = [...skills, ...chips].filter((skill, index, inventory) =>
 );
 
 const ringConfig = [
-  { size: 100, duration: 100 },
-  { size: 82, duration: 80 },
-  { size: 64, duration: 65, reverse: true },
+  { size: 100, duration: 90 },
+  { size: 82, duration: 70 },
+  { size: 64, duration: 55, reverse: true },
 ];
 
 const badgesByRing = ringConfig.map((_, ringIndex) =>
@@ -111,7 +111,7 @@ const OrbitVisual = () => (
                     style={{ left: `${left}%`, top: `${top}%` }}
                   >
                     <div className="cw-counter" style={{ animation: `${ring.reverse ? "cw-spin" : "cw-spin-rev"} ${ring.duration}s linear infinite` }}>
-                      <span className="flex items-center whitespace-nowrap rounded-full border border-[var(--border2)] bg-[var(--bg2)]/95 px-[0.8em] py-[0.45em] font-mono text-[var(--text2)] shadow-[0_8px_24px_rgba(0,0,0,.24)] backdrop-blur" style={{ fontSize: "clamp(8px, 2.25cqw, 12px)", gap: "0.45em" }}>
+                      <span className="flex items-center whitespace-nowrap rounded-[0.9em] border border-[var(--border2)] bg-[var(--bg2)]/90 px-2 py-1 font-mono text-[var(--text2)] backdrop-blur" style={{ fontSize: "1.7cqw", gap: "0.45em" }}>
                         <span aria-hidden="true" className="flex items-center justify-center" style={{ width: "1.15em", height: "1.15em", color: badge.color }}>
                           <BadgeIcon className="h-full w-full" />
                         </span>
@@ -127,19 +127,16 @@ const OrbitVisual = () => (
       ))}
     </div>
 
-    <div className="absolute left-1/2 top-1/2 z-10 w-[54%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-white/10 bg-[#101019]/95 shadow-[0_24px_80px_rgba(0,0,0,.55)] backdrop-blur-xl">
-      <div className="flex h-8 items-center justify-between border-b border-white/[0.07] px-3">
-        <div className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
-          <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
-        </div>
-        <span className="font-mono text-[9px] tracking-wide text-white/35">ENGINEERING</span>
+    <div className="absolute left-1/2 top-1/2 z-10 w-[43%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[18px] border border-[var(--border2)] bg-[var(--bg2)] shadow-[0_24px_80px_rgba(0,0,0,.45)]">
+      <div className="flex h-8 items-center gap-1.5 border-b border-[var(--border)] px-3">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
       </div>
-      <div className="p-[clamp(0.75rem,3cqw,1.25rem)] font-mono text-[var(--text2)]" style={{ fontSize: "clamp(9px, 2.2cqw, 12px)", lineHeight: 1.8 }}>
-        <p><span className="text-[#a78bfa]">const</span> engineer = {"{"}</p>
-        <p className="pl-3">focus: <span className="text-[#7dd3fc]">&quot;Full stack&quot;</span>,</p>
-        <p className="pl-3">builds: <span className="text-[#86efac]">[&quot;web&quot;, &quot;AI&quot;]</span>,</p>
+      <div className="p-3 font-mono text-[var(--text2)]" style={{ fontSize: "2.1cqw", lineHeight: 1.55 }}>
+        <p><span className="text-[var(--accent2)]">const</span> dev = {"{"}</p>
+        <p className="pl-3">name: <span className="text-[var(--green)]">&quot;Rajesh&quot;</span>,</p>
+        <p className="pl-3">stack: <span className="text-[var(--accent3)]">&quot;MERN&quot;</span>,</p>
         <p>{"};"}</p>
       </div>
     </div>
