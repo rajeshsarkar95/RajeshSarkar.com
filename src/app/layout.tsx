@@ -34,14 +34,14 @@ const roboto = localFont({
   display: "swap",
 });
 
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Rajesh Sarkar | Full Stack Developer in Mohali",
   description:
     "Rajesh Sarkar, Full Stack Developer in Mohali, Punjab, India, building applications with MERN, Next.js, and TypeScript.",
-  verification: googleVerification ? { google: googleVerification } : undefined,
+  verification: {
+    google: "AUrdh1nVWJuSZDHqR73M8aCM2LUisX5hlLrutms3qGY",
+  },
 };
 
 export default function RootLayout({
