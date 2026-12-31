@@ -142,7 +142,8 @@ export default function Certificates(){
   const prefersReducedMotion = useReducedMotion()
   const titleInputRef = useRef<HTMLInputElement>(null)
 
-  const filtered = useMemo(() => {
+
+  const filtered = useMemo(()=>{
     const q = query.trim().toLowerCase()
     return certificates
       .filter((c) => activeCategory === 'All' || c.category === activeCategory)
@@ -151,6 +152,7 @@ export default function Certificates(){
       )
       .sort((a, b) => Number(b.featured) - Number(a.featured))
   }, [certificates, activeCategory, query])
+  
   const stats = useMemo(
     ()=>[
       { label: 'Credentials', value: certificates.length },
@@ -159,21 +161,23 @@ export default function Certificates(){
     ],
     [certificates]
   )
+
   useEffect(()=>{
     const anyOpen = Boolean(viewing) || formOpen || Boolean(pendingDeleteId)
     document.body.style.overflow = anyOpen ? 'hidden' : ''
-    return () => {
+    return () =>{
       document.body.style.overflow = ''
     }
-  }, [viewing, formOpen, pendingDeleteId])
+  }, [viewing,formOpen,pendingDeleteId])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+  useEffect(()=>{
+    const onKey = (e: KeyboardEvent)=>{
       if (e.key !== 'Escape') return
       if (pendingDeleteId) setPendingDeleteId(null)
       else if (formOpen) closeForm()
       else if (viewing) setViewing(null)
     }
+
     window.addEventListener('keydown',onKey)
     return () => window.removeEventListener('keydown',onKey)
   }, [pendingDeleteId, formOpen, viewing])
@@ -184,7 +188,7 @@ export default function Certificates(){
     return () => clearTimeout(t)
   }, [formOpen])
 
-  function openAddForm() {
+  function openAddForm(){
     setEditingId(null)
     setForm(EMPTY_FORM)
     setFormOpen(true)
@@ -205,7 +209,8 @@ export default function Certificates(){
     })
     setFormOpen(true)
   }
-  function closeForm() {
+
+  function closeForm(){
     setFormOpen(false)
     setEditingId(null)
     setForm(EMPTY_FORM)
@@ -276,7 +281,6 @@ export default function Certificates(){
       }
       setCertificates((prev) => [newCert, ...prev])
     }
-
     closeForm()
   }
   function confirmDelete(){
@@ -285,15 +289,17 @@ export default function Certificates(){
     setViewing((prev) => (prev?.id === pendingDeleteId ? null : prev))
     setPendingDeleteId(null)
   }
+
   function toggleFeatured(id:string){
     setCertificates((prev) => prev.map((c) => (c.id === id ? { ...c, featured: !c.featured } : c)))
     setViewing((prev) => (prev && prev.id === id ? { ...prev, featured: !prev.featured } : prev))
   }
-  function handleImageError(id: string){
-    setBrokenImages((prev) => ({ ...prev, [id]: true }))
+  function handleImageError(id:string){
+    setBrokenImages((prev) => ({...prev,[id]:true}))
   }
   const deleteTarget = pendingDeleteId ? certificates.find((c) => c.id === pendingDeleteId) : null
-  const renderCard = (cert: CertificateItem) => {
+
+  const renderCard = (cert: CertificateItem)=>{
     const meta = CATEGORY_META[cert.category]
     const CategoryIcon = meta.icon
     const hasImage = Boolean(cert.imageUrl) && !brokenImages[cert.id]

@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 export function useScrollReveal(){
 
   const observerRef = useRef<IntersectionObserver | null>(null);
-
+  
   useEffect(()=>{
     observerRef.current = new IntersectionObserver(
       (entries)=>{

@@ -1,5 +1,4 @@
-"use client";
-
+"use client"
 import React from "react";
 import { ServicesGridProps } from "./service";
 import { SERVICES_DATA } from "./services";
@@ -31,10 +30,8 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] sm:w-[700px] sm:h-[400px] rounded-full bg-blue-600/[0.08] blur-[100px] sm:blur-[140px] pointer-events-none"
                 aria-hidden="true"
             />
-
             <div className="c-container relative z-10">
                 <SectionHeader title={title} subtitle={subtitle} />
-
                 <div
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5"
                     role="list"
