@@ -16,9 +16,25 @@ function textContent(node: ReactNode): string {
   return "";
 }
 
+function languageName(node: ReactNode): string {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const language = languageName(child);
+      if (language !== "Code") return language;
+    }
+  }
+  if (isValidElement<{ className?: string; children?: ReactNode }>(node)) {
+    const match = node.props.className?.match(/(?:^|\s)language-([\w+#.-]+)/);
+    if (match) return match[1].toUpperCase();
+    return languageName(node.props.children);
+  }
+  return "Code";
+}
+
 export default function CodeBlock({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const code = textContent(children).replace(/\n$/, "");
+  const language = languageName(children);
 
   async function copyCode() {
     try {
@@ -38,7 +54,7 @@ export default function CodeBlock({ children }: { children: ReactNode }) {
             ? "Code copied"
             : status === "failed"
               ? "Could not copy. Select the code to copy it."
-              : "Code"}
+              : language}
         </span>
         <button
           type="button"

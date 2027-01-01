@@ -5,9 +5,10 @@ import type { ContactForm } from "@/types";
 
 const MAX_MESSAGE_LENGTH = 4000;
 const MIN_MESSAGE_LENGTH = 10;
+const MAX_SUBJECT_LENGTH = 160;
+const MIN_SUBJECT_LENGTH = 3;
 
 type Submission = ContactForm & {
-  subject: string;
   createdAt: Date;
   whatsappStatus: "sent" | "failed";
 };
@@ -26,6 +27,7 @@ function isContactForm(
     typeof form.name === "string" &&
     typeof form.email === "string" &&
     typeof form.company === "string" &&
+    typeof form.subject === "string" &&
     typeof form.service === "string" &&
     typeof form.message === "string" &&
     typeof form.budget === "string" &&
@@ -38,6 +40,7 @@ function validate(form: ContactForm) {
   const name = form.name.trim();
   const email = form.email.trim();
   const company = form.company.trim();
+  const subject = form.subject.trim();
   const service = form.service.trim();
   const message = form.message.trim();
   const budget = form.budget.trim();
@@ -48,6 +51,8 @@ function validate(form: ContactForm) {
     name.length <= 100 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
     email.length <= 254 &&
+    subject.length >= MIN_SUBJECT_LENGTH &&
+    subject.length <= MAX_SUBJECT_LENGTH &&
     SERVICE_OPTIONS.includes(service) &&
     company.length <= 120 &&
     budget.length <= 80 &&
@@ -77,6 +82,7 @@ async function sendWhatsAppNotification(form: ContactForm) {
     `Name: ${form.name.trim()}`,
     `Email: ${form.email.trim()}`,
     `Company: ${form.company.trim() || "Not provided"}`,
+    `Subject: ${form.subject.trim()}`,
     `Service: ${form.service.trim()}`,
     `Budget: ${form.budget.trim() || "Not provided"}`,
     `Timeline: ${form.timeline.trim() || "Not provided"}`,
@@ -137,6 +143,7 @@ export default async function handler(
     name: req.body.name.trim(),
     email: req.body.email.trim(),
     company: req.body.company.trim(),
+    subject: req.body.subject.trim(),
     service: req.body.service.trim(),
     message: req.body.message.trim(),
     budget: req.body.budget.trim(),
@@ -151,7 +158,6 @@ export default async function handler(
     const submissions = database.collection<Submission>("contact-submissions");
     const inserted = await submissions.insertOne({
       ...form,
-      subject: `${form.service} project inquiry`,
       createdAt: new Date(),
       whatsappStatus: "failed",
     });

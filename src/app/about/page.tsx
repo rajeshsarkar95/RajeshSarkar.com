@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import AboutSection from "@/components/sections/AboutSection";
+import SocialProfilesSection from "@/components/contact/SocialProfilesSection";
 import {
   createBreadcrumbList,
   createPageMetadata,
@@ -46,6 +47,7 @@ export default function AboutPage() {
           </p>
         </header>
         <AboutSection />
+        <SocialProfilesSection />
       </main>
       <Footer />
     </>

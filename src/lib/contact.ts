@@ -1,4 +1,6 @@
-export const WHATSAPP_URL = "https://wa.me/919568755984";
+import { PERSONAL_PROFILE } from "@/data/profile";
+
+export const WHATSAPP_URL = `https://wa.me/${PERSONAL_PROFILE.phone.e164.replace("+", "")}`;
 
 export function createWhatsAppInquiryUrl(service?: string): string {
   const message = service

@@ -319,11 +319,16 @@
 }
 
 .article-prose {
+  width: 100%;
   max-width: 72ch;
+  min-width: 0;
   color: var(--text2);
-  font-size: 1rem;
-  line-height: 1.9;
+  font-size: clamp(1rem, 0.98rem + 0.12vw, 1.0625rem);
+  line-height: 1.85;
   overflow-wrap: anywhere;
+}
+.article-reading-column {
+  min-width: 0;
 }
 .article-prose > * + * {
   margin-top: 1.25rem;
@@ -332,15 +337,16 @@
 .article-prose h3 {
   color: var(--text);
   scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
 }
 .article-prose h2 {
   margin-top: 2.75rem;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
   font-weight: 700;
 }
 .article-prose h3 {
   margin-top: 2rem;
-  font-size: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.35rem);
   font-weight: 700;
 }
 .article-prose a {
@@ -362,11 +368,16 @@
   margin-top: 0.5rem;
 }
 .article-prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
   border-left: 3px solid var(--accent);
-  padding-left: 1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
   color: var(--text);
 }
 .article-code-block {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 0.9rem;
@@ -383,17 +394,23 @@
   padding: 0.5rem 0.75rem 0.5rem 1rem;
 }
 .article-prose pre {
+  display: block;
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 1rem 1.15rem;
+  padding: 1rem clamp(0.75rem, 3vw, 1.15rem);
   color: inherit;
   font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.85rem;
+  font-size: clamp(0.75rem, 0.72rem + 0.2vw, 0.85rem);
   line-height: 1.7;
+  white-space: pre;
 }
 .article-prose :not(pre) > code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
   border: 1px solid var(--border);
   border-radius: 0.35rem;
   background: var(--surface2);
@@ -426,23 +443,30 @@
 }
 .article-prose table {
   display: block;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border-collapse: collapse;
 }
 .article-prose th,
 .article-prose td {
+  min-width: 7rem;
   border: 1px solid var(--border2);
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem clamp(0.5rem, 2vw, 0.75rem);
   text-align: left;
+  overflow-wrap: anywhere;
 }
 .article-prose th {
   color: var(--text);
   font-weight: 700;
 }
 .article-prose img {
+  display: block;
+  width: auto;
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: 0.9rem;
 }

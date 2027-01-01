@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { PORTFOLIO_URL, SOCIAL_PROFILES } from "@/data/profile";
 
-export const siteUrl = "https://www.rajeshsarkar.services";
+export const siteUrl = PORTFOLIO_URL;
 export const siteName = "Rajesh Sarkar";
-export const socialProfiles = [
-  "https://github.com/rajeshsarkar95",
-  "https://linkedin.com/in/rajesh-sarkar-9777b030",
-  "https://x.com/Rajesh956875",
-];
+export const socialProfiles = SOCIAL_PROFILES.map((profile) => profile.href);
 
 export const personSchema = {
   "@type": "Person",

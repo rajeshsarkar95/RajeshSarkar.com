@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
+import AnalyticsConsent from "@/components/analytics/AnalyticsConsent";
 import { siteUrl } from "@/lib/seo";
 import "@/styles/globals.css";
 
@@ -71,6 +72,7 @@ export default function RootLayout({
       <body className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable} ${roboto.variable}`}>
         <Navbar />
         {children}
+        <AnalyticsConsent />
       </body>
     </html>
   );

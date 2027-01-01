@@ -6,6 +6,7 @@ import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
 import { Sparkles } from "lucide-react";
 import { chips, skills } from "@/data/portfolio";
+import { PROFILE_LINKS } from "@/data/profile";
 
 const HERO_CAPABILITIES = [
   "MERN stack",
@@ -203,10 +204,10 @@ export default function HeroSection() {
                 <Download01 className="h-4 w-4" aria-hidden="true" />
                 Download Resume
               </a>
-              <a href="https://github.com/rajeshsarkar95" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border2)] bg-white/[0.025] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+              <a href={PROFILE_LINKS.github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border2)] bg-white/[0.025] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
                 <Github className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="https://linkedin.com/in/rajesh-sarkar-9777b030" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border2)] bg-white/[0.025] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+              <a href={PROFILE_LINKS.linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)" className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--border2)] bg-white/[0.025] text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

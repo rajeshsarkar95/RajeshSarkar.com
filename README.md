@@ -92,6 +92,8 @@ export const experiences   // Timeline entries
 export const certifications
 ```
 
+Update verified personal details, contact information, and professional profile URLs in `src/data/profile.ts`; the About, Contact, footer, homepage links, WhatsApp link, and SEO identity data consume that shared configuration.
+
 ---
 
 ## Deploy to Vercel
@@ -109,7 +111,8 @@ Or push to GitHub and connect at vercel.com — zero config needed.
 - The App Router generates `/sitemap.xml` and `/robots.txt` from `src/app/sitemap.ts` and `src/app/robots.ts`.
 - Set `www.rajeshsarkar.services` as the primary Vercel domain and verify the property in Google Search Console before submitting the sitemap.
 - After the site is deployed, run `npm run indexnow:submit` to submit sitemap URLs to IndexNow-compatible search engines. IndexNow does not submit URLs to Google.
-- Add a Google Analytics measurement ID and configure any required consent controls before enabling visitor analytics.
+- Google Tag Manager (`GTM-P3RBSP6C`) loads only after visitors accept optional analytics. Visitors can reject or change their choice using the footer's **Privacy choices** control; advertising and personalization storage remain denied by default.
+- Configure every tag in the GTM container to respect consent settings before publishing it. The site does not load the GTM container for visitors who reject analytics.
 
 ---
 

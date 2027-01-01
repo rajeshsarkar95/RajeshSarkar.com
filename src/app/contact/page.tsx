@@ -9,9 +9,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Rajesh Sarkar | Software Engineer",
+  title: "Contact Rajesh Sarkar | Full Stack Software Engineer",
   description:
-    "Contact Rajesh Sarkar, Full Stack Software Engineer in India, about web development, MERN applications, Next.js, TypeScript, or AI engineering.",
+    "Start a project conversation with Rajesh Sarkar, Full Stack Software Engineer. Get in touch about web applications, SaaS products, and AI-powered development.",
   path: "/contact",
 });
 
@@ -22,7 +22,7 @@ export default function ContactPage() {
       createWebPageSchema({
         name: "Contact Rajesh Sarkar",
         description:
-          "Contact Rajesh Sarkar about software engineering and web development.",
+          "Contact Rajesh Sarkar about software engineering, web applications, SaaS products, and AI-powered development.",
         path: "/contact",
       }),
       createBreadcrumbList("Contact", "/contact"),

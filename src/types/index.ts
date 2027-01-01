@@ -53,6 +53,7 @@ export interface ContactForm {
   name: string
   email: string
   company: string
+  subject: string
   service: string
   message: string
   budget: string
