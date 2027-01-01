@@ -11,16 +11,28 @@ import {
   FiGithub,
   FiLinkedin,
   FiMail,
+  FiMessageCircle,
   FiMapPin,
   FiSend,
 } from 'react-icons/fi'
 import type { ContactForm } from '@/types'
+import { SERVICE_OPTIONS } from '@/data/service-options'
+import { WHATSAPP_URL } from '@/lib/contact'
 
 const API_ENDPOINT = '/api/contact' 
-const MESSAGE_MAX = 1000
+
+const MESSAGE_MAX = 4000
 const MESSAGE_MIN = 10
-const EMPTY_FORM: ContactForm = { name: '', email: '', subject: '', message: '' }
-const FIELD_ORDER: (keyof ContactForm)[] = ['name', 'email', 'subject', 'message']
+const EMPTY_FORM: ContactForm = {
+  name: '',
+  email: '',
+  company: '',
+  service: '',
+  message: '',
+  budget: '',
+  timeline: '',
+}
+const FIELD_ORDER: (keyof ContactForm)[] = ['name', 'email', 'service', 'message']
 
 interface ContactLink {
   label: string
@@ -59,6 +71,14 @@ const LINKS: ContactLink[] = [
     color: '#a78bfa',
   },
   {
+    label: 'WhatsApp',
+    value: 'Chat with Rajesh',
+    href: WHATSAPP_URL,
+    icon: FiMessageCircle,
+    bg: 'rgba(52,211,153,0.14)',
+    color: '#34d399',
+  },
+  {
     label: 'Location',
     value: 'Mohali, Punjab, India',
     href: null,
@@ -71,9 +91,15 @@ const LINKS: ContactLink[] = [
 function validate(data: ContactForm): Partial<ContactForm> {
   const errors: Partial<ContactForm> = {}
   if (data.name.trim().length < 2) errors.name = 'Please enter your name (min 2 characters).'
+  if (data.name.trim().length > 100) errors.name = 'Name must be 100 characters or fewer.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = 'Please enter a valid email address.'
-  if (data.subject.trim().length < 3) errors.subject = 'Subject must be at least 3 characters.'
+  if (data.email.trim().length > 254) errors.email = 'Email must be 254 characters or fewer.'
+  if (!SERVICE_OPTIONS.includes(data.service.trim())) errors.service = 'Please select a service.'
+  if (data.company.trim().length > 120) errors.company = 'Company name must be 120 characters or fewer.'
   if (data.message.trim().length < MESSAGE_MIN) errors.message = `Message must be at least ${MESSAGE_MIN} characters.`
+  if (data.message.length > MESSAGE_MAX) errors.message = `Message must be ${MESSAGE_MAX} characters or fewer.`
+  if (data.budget.trim().length > 80) errors.budget = 'Budget must be 80 characters or fewer.'
+  if (data.timeline.trim().length > 100) errors.timeline = 'Timeline must be 100 characters or fewer.'
   return errors
 }
 
@@ -85,10 +111,16 @@ export default function ContactSection() {
   const [whatsAppDeliveryFailed, setWhatsAppDeliveryFailed] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [copied, setCopied] = useState(false)
-  const [honeypot, setHoneypot] = useState('') 
-
+  const [honeypot, setHoneypot] = useState('')
   const successTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+
+  useEffect(() => {
+    const requestedService = new URLSearchParams(window.location.search).get('service')
+    if (requestedService && SERVICE_OPTIONS.includes(requestedService)) {
+      setForm((current) => ({ ...current, service: requestedService }))
+    }
+  }, [])
 
   useEffect(
     () => () => {
@@ -98,13 +130,13 @@ export default function ContactSection() {
     [],
   )
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
     setForm((f) => ({ ...f, [name]: value }))
     if (errors[name as keyof ContactForm]) setErrors((er) => ({ ...er, [name]: undefined }))
     if (submitError) setSubmitError('')
   }
-  const handleBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const name = e.target.name as keyof ContactForm
     if (!form[name].trim()) return 
     const fieldError = validate(form)[name]
@@ -120,21 +152,16 @@ export default function ContactSection() {
     successTimer.current = setTimeout(() => setSuccess(false), 6000)
   }, [])
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e:FormEvent)=>{
     e.preventDefault()
     if (submitting) return
     const errs = validate(form)
-    if (Object.keys(errs).length) {
+    if (Object.keys(errs).length){
       setErrors(errs)
       const first = FIELD_ORDER.find((k) => errs[k])
       if (first) document.getElementById(first)?.focus()
       return
     }
-    if (honeypot) {
-      showSuccess()
-      return
-    }
-
     setSubmitting(true)
     setSubmitError('')
     setSuccess(false)
@@ -149,8 +176,12 @@ export default function ContactSection() {
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
-          subject: form.subject.trim(),
+          company: form.company.trim(),
+          service: form.service.trim(),
           message: form.message.trim(),
+          budget: form.budget.trim(),
+          timeline: form.timeline.trim(),
+          website: honeypot,
         }),
         signal: controller.signal,
       })
@@ -234,7 +265,6 @@ export default function ContactSection() {
                     </span>
                   </>
                 )
-
                 return (
                   <li key={l.label} className="group relative">
                     {l.href ? (
@@ -333,30 +363,106 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="subject" className="text-[13px] font-medium text-[var(--text2)]">
-                    Subject <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    placeholder="Project opportunity..."
-                    required
-                    value={form.subject}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    className={fieldClass('subject')}
-                    aria-invalid={!!errors.subject}
-                    aria-describedby={errors.subject ? 'err-subject' : undefined}
-                  />
-                  {errors.subject && (
-                    <span id="err-subject" role="alert" className="text-[12px] text-red-400">
-                      {errors.subject}
-                    </span>
-                  )}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="company" className="text-[13px] font-medium text-[var(--text2)]">
+                      Company <span className="text-[var(--text3)]">(optional)</span>
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      maxLength={120}
+                      placeholder="Company or organization"
+                      value={form.company}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className={fieldClass('company')}
+                      aria-invalid={!!errors.company}
+                      aria-describedby={errors.company ? 'err-company' : undefined}
+                    />
+                    {errors.company && (
+                      <span id="err-company" role="alert" className="text-[12px] text-red-400">
+                        {errors.company}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="service" className="text-[13px] font-medium text-[var(--text2)]">
+                      Required service <span aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="service"
+                      name="service"
+                      required
+                      value={form.service}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className={fieldClass('service')}
+                      aria-invalid={!!errors.service}
+                      aria-describedby={errors.service ? 'err-service' : undefined}
+                    >
+                      <option value="">Select a service</option>
+                      {SERVICE_OPTIONS.map((service) => (
+                        <option key={service} value={service}>{service}</option>
+                      ))}
+                    </select>
+                    {errors.service && (
+                      <span id="err-service" role="alert" className="text-[12px] text-red-400">
+                        {errors.service}
+                      </span>
+                    )}
+                  </div>
                 </div>
-
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="budget" className="text-[13px] font-medium text-[var(--text2)]">
+                      Estimated budget <span className="text-[var(--text3)]">(optional)</span>
+                    </label>
+                    <input
+                      id="budget"
+                      name="budget"
+                      type="text"
+                      maxLength={80}
+                      placeholder="Your preferred range"
+                      value={form.budget}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className={fieldClass('budget')}
+                      aria-invalid={!!errors.budget}
+                      aria-describedby={errors.budget ? 'err-budget' : undefined}
+                    />
+                    {errors.budget && (
+                      <span id="err-budget" role="alert" className="text-[12px] text-red-400">
+                        {errors.budget}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="timeline" className="text-[13px] font-medium text-[var(--text2)]">
+                      Expected timeline <span className="text-[var(--text3)]">(optional)</span>
+                    </label>
+                    <input
+                      id="timeline"
+                      name="timeline"
+                      type="text"
+                      maxLength={100}
+                      placeholder="When would you like to start?"
+                      value={form.timeline}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      className={fieldClass('timeline')}
+                      aria-invalid={!!errors.timeline}
+                      aria-describedby={errors.timeline ? 'err-timeline' : undefined}
+                    />
+                    {errors.timeline && (
+                      <span id="err-timeline" role="alert" className="text-[12px] text-red-400">
+                        {errors.timeline}
+                      </span>
+                    )}
+                  </div>
+                </div>
                 <div className="flex flex-col gap-2">
                   <div className="flex items-baseline justify-between">
                     <label htmlFor="message" className="text-[13px] font-medium text-[var(--text2)]">
@@ -435,7 +541,6 @@ export default function ContactSection() {
                     )}
                   </span>
                 </button>
-
                 <p className="text-center text-[12px] text-[var(--text3)]">
                   Your details are only used to reply to this message.
                 </p>

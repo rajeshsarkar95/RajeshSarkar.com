@@ -129,7 +129,7 @@ function Stars({ level }: { level: number }) {
   )
 }
 
-export default function EducationSection() {
+export default function EducationSection(){
   return (
     <section id="education" aria-labelledby="edu-heading" className="c-section">
       <style>{`

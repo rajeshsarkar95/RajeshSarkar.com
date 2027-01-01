@@ -52,8 +52,11 @@ export interface Certification {
 export interface ContactForm {
   name: string
   email: string
-  subject: string
+  company: string
+  service: string
   message: string
+  budget: string
+  timeline: string
 }
 
 export type GalleryCategory = 'All' | 'UI/UX' | 'Backend' | 'Mobile' | 'Open Source'

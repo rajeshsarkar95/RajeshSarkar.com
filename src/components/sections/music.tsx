@@ -54,7 +54,7 @@ function Equalizer({ active }: { active: boolean }) {
   );
 }
 
-export default function MusicGrid() {
+export default function MusicGrid(){
   const [activeId, setActiveId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>("All");
   const [query, setQuery] = useState("");
@@ -65,6 +65,7 @@ export default function MusicGrid() {
   const activeTrack = TRACKS.find((track) => track.id === activeId) ?? null;
   const filteredTracks = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    
     return TRACKS.filter((track) => {
       const matchesTab = activeTab === "All" || track.language === activeTab;
       const matchesQuery =

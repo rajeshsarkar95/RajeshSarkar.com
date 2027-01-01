@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 const SOCIALS = [
   {
     label: 'GitHub',
@@ -36,33 +38,50 @@ export default function Footer() {
       <div className="c-container">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="font-syne text-2xl font-bold">Rajesh<span className="text-[var(--accent)]">.</span></p>
+            <p className="font-syne text-2xl font-bold">Rajesh Sarkar<span className="text-[var(--accent)]">.</span></p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--text2)]">
-              Full Stack Developer crafting reliable, maintainable web applications.
+              Full Stack Software Engineer building reliable, maintainable web applications.
             </p>
-            <p className="mt-5 text-xs text-[var(--text3)]">© 2026 Rajesh Sarkar</p>
+            <p className="mt-5 text-xs text-[var(--text3)]">© 2027 Rajesh Sarkar</p>
           </div>
-          <nav aria-label="Social links" className="flex items-center gap-2">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text2)] transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--text)]"
+          <div className="flex flex-col gap-5">
+            <nav aria-label="Portfolio pages" className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--text2)]">
+              {[
+                ["About", "/about"],
+                ["Projects", "/projects"],
+                ["Experience", "/experience"],
+                ["Skills", "/skills"],
+                ["Blog", "/blog"],
+                ["Contact", "/contact"],
+                ["Services", "/services"],
+              ].map(([label, href]) => (
+                <Link key={href} href={href} className="transition hover:text-[var(--text)]">
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Social links" className="flex items-center gap-2">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] text-[var(--text2)] transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--text)]"
+                >
+                  {s.icon}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="ml-2 h-10 rounded-full border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
               >
-                {s.icon}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="ml-2 h-10 rounded-full border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text2)] transition hover:border-[var(--accent)] hover:text-[var(--text)]"
-            >
-              Back to top ↑
-            </button>
-          </nav>
+                Back to top ↑
+              </button>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

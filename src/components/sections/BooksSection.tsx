@@ -12,7 +12,6 @@ interface Book {
     status: ReadingStatus;
 }
 const books: Book[] = [
-
     {
         id: 1,
         title: "Atomic Habits",
@@ -71,7 +70,7 @@ const books: Book[] = [
     },
 ];
 
-const statusConfig: Record<ReadingStatus, {label:string; bg:string;text: string }> = {
+const statusConfig: Record<ReadingStatus, { label: string; bg: string; text: string }> = {
     completed: { label: "Completed", bg: "#22c55e", text: "#fff" },
     reading: { label: "Currently Reading", bg: "#7c3aed", text: "#fff" },
     queue: { label: "Up Next", bg: "#f59e0b", text: "#fff" },
@@ -156,7 +155,7 @@ function BookCard({ book }: { book: Book }) {
 
 export default function BooksComponent() {
     const [activeTab, setActiveTab] = useState<"all" | ReadingStatus>("all");
-
+    
     const filtered =
         activeTab === "all"
             ? [...books].sort(

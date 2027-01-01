@@ -1,4 +1,3 @@
-"use client"
 import React from "react";
 import { ServicesGridProps } from "./service";
 import { SERVICES_DATA } from "./services";
@@ -7,9 +6,9 @@ import { SectionHeader } from "./sectionsheader";
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({
     services = SERVICES_DATA,
-    title = "End-to-End Digital Services",
+    title = "Software Development Services",
     subtitle =
-    "From idea to deployment and beyond — we handle every layer of the stack so your team can focus on what matters.",
+    "Rajesh Sarkar builds responsive websites, full-stack applications, APIs, and AI-enabled web experiences.",
 }) => {
     return (
         <section
@@ -35,7 +34,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 <div
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 lg:gap-5"
                     role="list"
-                    aria-label="Our services"
+                    aria-label="Software development services"
                 >
                     {services.map((service, index) => (
                         <div key={service.id} role="listitem">
@@ -47,7 +46,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                     <p className="text-sm text-[var(--text2)]">
                         Need something not listed above?{" "}
                         <a
-                            href="#contact"
+                            href="/contact#contact"
                             className="inline-flex items-center gap-1 font-semibold text-[var(--text)] underline decoration-[var(--border2)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
                         >
                             Let&apos;s talk about your project

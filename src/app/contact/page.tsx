@@ -1,25 +1,39 @@
 import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer";
 import ContactPageContent from "@/components/pages/ContactPageContent";
-import { createBreadcrumbList, createPageMetadata } from "@/lib/seo";
+import {
+  createBreadcrumbList,
+  createPageMetadata,
+  createWebPageSchema,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Rajesh Sarkar | Full Stack Developer",
+  title: "Contact Rajesh Sarkar | Software Engineer",
   description:
-    "Contact Rajesh Sarkar in Mohali, Punjab, India, about full stack development, MERN applications, Next.js, or AI integrations.",
+    "Contact Rajesh Sarkar, Full Stack Software Engineer in India, about web development, MERN applications, Next.js, TypeScript, or AI engineering.",
   path: "/contact",
 });
 
 export default function ContactPage() {
-  const breadcrumb = createBreadcrumbList("Contact", "/contact");
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      createWebPageSchema({
+        name: "Contact Rajesh Sarkar",
+        description:
+          "Contact Rajesh Sarkar about software engineering and web development.",
+        path: "/contact",
+      }),
+      createBreadcrumbList("Contact", "/contact"),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <main id="main-content">
         <ContactPageContent />

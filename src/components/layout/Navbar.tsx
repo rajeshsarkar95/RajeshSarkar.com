@@ -23,6 +23,7 @@ const NAV_LINKS: NavLink[] = [
 
 const PAGE_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
   { label: "Music", href: "/music" },
   { label: "Gallery", href: "/gallery" },

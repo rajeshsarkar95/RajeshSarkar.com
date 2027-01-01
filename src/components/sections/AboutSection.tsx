@@ -14,7 +14,7 @@ export default function AboutSection() {
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(260px,.72fr)_minmax(0,1.28fr)] lg:gap-16">
           <div className="reveal">
             <div className="relative aspect-[4/5] max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-              <Image src="/profile/profile.png" alt="Rajesh Sarkar" fill sizes="(max-width: 1024px) 80vw, 32vw" className="object-cover" priority />
+              <Image src="/profile/profile.png" alt="Rajesh Sarkar, Full Stack Software Engineer" fill sizes="(max-width: 1024px) 80vw, 32vw" className="object-cover" priority />
               <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-black/50 px-5 py-4 backdrop-blur-md">
                 <p className="font-syne text-sm font-bold text-white">Rajesh Sarkar</p>
                 <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/70">Full Stack Developer</p>

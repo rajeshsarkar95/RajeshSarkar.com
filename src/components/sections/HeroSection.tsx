@@ -180,7 +180,7 @@ export default function HeroSection() {
             </h2>
 
             <p className="reveal-item mt-5 max-w-2xl text-base leading-7 text-[var(--text2)] sm:text-lg sm:leading-8" style={{ "--delay": "0.28s" } as CSSProperties}>
-              Engineering intelligent, scalable, and high-performance digital products.
+              I&apos;m Rajesh Sarkar, a Full Stack Software Engineer building intelligent, scalable, and high-performance digital products.
             </p>
             <p className="reveal-item mt-2 max-w-2xl text-sm leading-6 text-[var(--text3)] sm:text-[15px]" style={{ "--delay": "0.32s" } as CSSProperties}>
               From modern interfaces to resilient APIs and AI-powered solutions, I build thoughtful software for real-world needs.

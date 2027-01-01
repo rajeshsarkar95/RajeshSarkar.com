@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Rajesh Sarkar, Full Stack Developer in Mohali, Punjab, India";
+export const alt = "Rajesh Sarkar, Full Stack Software Engineer in India";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
           Rajesh Sarkar
         </div>
         <div style={{ color: "#c4c4d4", fontSize: 36, marginTop: 24 }}>
-          Full Stack Developer
+          Full Stack Software Engineer
         </div>
         <div style={{ color: "#a78bfa", fontSize: 26, marginTop: 20 }}>
           MERN · Next.js · TypeScript

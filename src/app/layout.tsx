@@ -36,9 +36,18 @@ const roboto = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Rajesh Sarkar | Full Stack Developer in Mohali",
+  title: "Rajesh Sarkar | Full Stack Software Engineer",
   description:
-    "Rajesh Sarkar, Full Stack Developer in Mohali, Punjab, India, building applications with MERN, Next.js, and TypeScript.",
+    "Official portfolio of Rajesh Sarkar, Full Stack Software Engineer in India, specializing in MERN, React.js, Next.js, Node.js, TypeScript, and AI engineering.",
+  applicationName: "Rajesh Sarkar Portfolio",
+  openGraph: {
+    siteName: "Rajesh Sarkar",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   verification: {
     google: "AUrdh1nVWJuSZDHqR73M8aCM2LUisX5hlLrutms3qGY",
   },
@@ -51,6 +60,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="dark">
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Rajesh Sarkar — Software Engineering Articles"
+          href={`${siteUrl}/feed.xml`}
+        />
+      </head>
       <body className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable} ${roboto.variable}`}>
         <Navbar />
         {children}

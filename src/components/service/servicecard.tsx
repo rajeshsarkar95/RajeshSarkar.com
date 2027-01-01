@@ -1,33 +1,30 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "@untitledui/icons/ArrowRight";
 import { ServiceCardProps } from "./service";
 import { ServiceIcon } from "./serviceicon";
 import { ServiceTag } from "./servicetag";
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
-    const [hovered, setHovered] = useState(false);
     const { title, description, icon, tags, accentColor, accentBg } = service;
 
     return (
-        <article
+        <Link
+            href={service.href}
+            aria-label={`Learn about ${title}`}
             className={`
-        group relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6 cursor-default
-        bg-[var(--surface)] backdrop-blur-sm
-        transition-all duration-300 ease-out
-        ${hovered
-                    ? "border-[var(--accent)] -translate-y-1 shadow-xl shadow-black/10"
-                    : "border-[var(--border)] hover:border-[var(--border2)]"
-                }
+        group relative block rounded-2xl border p-6 cursor-pointer
+        bg-[var(--surface)] backdrop-blur-sm transition-all duration-300 ease-out
+        border-[var(--border)] hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-xl hover:shadow-black/10
+        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]
       `}
             style={{ animationDelay: `${index * 60}ms` }}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            aria-label={`Service: ${title}`}
         >
+          <article className="flex h-full flex-col gap-5">
             <div
                 className={`
           absolute inset-x-0 top-0 h-px transition-opacity duration-300
-          ${hovered ? "opacity-100" : "opacity-0"}
+          opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100
         `}
                 style={{
                     background: `linear-gradient(90deg, transparent, currentColor, transparent)`,
@@ -67,16 +64,15 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
             <div
                 className={`
           absolute bottom-5 right-5 transition-all duration-300
-          ${hovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1"}
+          opacity-0 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100
           ${accentColor}
         `}
                 aria-hidden="true"
             >
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-                    <path d="M3 8h10M9 4l4 4-4 4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                  <ArrowRight aria-hidden="true" size={16} />
             </div>
-        </article>
+          </article>
+        </Link>
     );
 };
 

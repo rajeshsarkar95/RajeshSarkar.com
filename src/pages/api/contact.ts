@@ -1,11 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { getMongoClient } from "@/lib/mongodb";
+import { SERVICE_OPTIONS } from "@/data/service-options";
 import type { ContactForm } from "@/types";
 
-const MAX_MESSAGE_LENGTH = 1000;
+const MAX_MESSAGE_LENGTH = 4000;
 const MIN_MESSAGE_LENGTH = 10;
 
 type Submission = ContactForm & {
+  subject: string;
   createdAt: Date;
   whatsappStatus: "sent" | "failed";
 };
@@ -14,41 +16,52 @@ type ApiResponse =
   | { success: true; whatsappStatus: "sent" | "failed"}
   | { success: false; error: string };
 
-function isContactForm(value: unknown): value is ContactForm {
+function isContactForm(
+  value: unknown
+): value is ContactForm & { website?: string } {
   if (!value || typeof value !== "object") return false;
 
-  const form = value as Record<string,unknown>;
+  const form = value as Record<string, unknown>;
   return (
     typeof form.name === "string" &&
     typeof form.email === "string" &&
-    typeof form.subject === "string" &&
-    typeof form.message === "string"
+    typeof form.company === "string" &&
+    typeof form.service === "string" &&
+    typeof form.message === "string" &&
+    typeof form.budget === "string" &&
+    typeof form.timeline === "string" &&
+    (form.website === undefined || typeof form.website === "string")
   );
 }
 
-function validate(form:ContactForm){
+function validate(form: ContactForm) {
   const name = form.name.trim();
   const email = form.email.trim();
-  const subject = form.subject.trim();
+  const company = form.company.trim();
+  const service = form.service.trim();
   const message = form.message.trim();
+  const budget = form.budget.trim();
+  const timeline = form.timeline.trim();
 
   return (
     name.length >= 2 &&
     name.length <= 100 &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
-    email.length   <= 254 &&
-    subject.length >= 3 &&
-    subject.length <= 150 &&
+    email.length <= 254 &&
+    SERVICE_OPTIONS.includes(service) &&
+    company.length <= 120 &&
+    budget.length <= 80 &&
+    timeline.length <= 100 &&
     message.length >= MIN_MESSAGE_LENGTH &&
     message.length <= MAX_MESSAGE_LENGTH
   );
 }
 
-async function sendWhatsAppNotification(form: ContactForm){
+async function sendWhatsAppNotification(form: ContactForm) {
   const accessToken = process.env.WA_ACCESS_TOKEN;
   const phoneNumberId = process.env.WA_PHONE_NUMBER_ID;
 
-  if (!accessToken || !phoneNumberId){
+  if (!accessToken || !phoneNumberId) {
     console.error("WhatsApp notification is not configured.");
     return false;
   }
@@ -60,10 +73,13 @@ async function sendWhatsAppNotification(form: ContactForm){
   }
 
   const text = [
-    "New contact form submission",
+    "New project inquiry",
     `Name: ${form.name.trim()}`,
     `Email: ${form.email.trim()}`,
-    `Subject: ${form.subject.trim()}`,
+    `Company: ${form.company.trim() || "Not provided"}`,
+    `Service: ${form.service.trim()}`,
+    `Budget: ${form.budget.trim() || "Not provided"}`,
+    `Timeline: ${form.timeline.trim() || "Not provided"}`,
     `Message: ${form.message.trim()}`,
   ].join("\n");
 
@@ -72,7 +88,7 @@ async function sendWhatsAppNotification(form: ContactForm){
       `https://graph.facebook.com/v27.0/${phoneNumberId}/messages`,
       {
         method: "POST",
-        headers:{
+        headers: {
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
         },
@@ -113,15 +129,18 @@ export default async function handler(
       .json({ success: false, error: "Method Not Allowed" });
   }
 
-  if (!isContactForm(req.body)) {
+  if (!isContactForm(req.body) || req.body.website?.trim()) {
     return res.status(400).json({ success: false, error: "Invalid form submission." });
   }
 
   const form: ContactForm = {
     name: req.body.name.trim(),
     email: req.body.email.trim(),
-    subject: req.body.subject.trim(),
+    company: req.body.company.trim(),
+    service: req.body.service.trim(),
     message: req.body.message.trim(),
+    budget: req.body.budget.trim(),
+    timeline: req.body.timeline.trim(),
   };
   if (!validate(form)) {
     return res.status(400).json({ success: false, error: "Please check the submitted fields." });
@@ -132,6 +151,7 @@ export default async function handler(
     const submissions = database.collection<Submission>("contact-submissions");
     const inserted = await submissions.insertOne({
       ...form,
+      subject: `${form.service} project inquiry`,
       createdAt: new Date(),
       whatsappStatus: "failed",
     });

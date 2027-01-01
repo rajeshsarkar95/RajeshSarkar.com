@@ -92,7 +92,10 @@ function ProjectCard({
   const hiddenTagCount = Math.max(0, project.tags.length - visibleTags.length);
 
   return (
-    <li className={`min-w-0 ${featured ? "md:col-span-12" : "md:col-span-6"}`}>
+    <li
+      id={`project-${project.id}`}
+      className={`min-w-0 ${featured ? "md:col-span-12" : "md:col-span-6"}`}
+    >
       <ProjectCardMotion>
         <article
           aria-labelledby={titleId}
