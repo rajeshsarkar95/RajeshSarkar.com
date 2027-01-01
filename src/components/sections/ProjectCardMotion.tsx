@@ -1,34 +1,17 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 export function ProjectCardMotion({ children }: { children: ReactNode }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={false}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
-      transition={{ duration: 0.24, ease: "easeOut" }}
-      className="h-full"
-    >
+    <div className="h-full transition-transform duration-300 motion-reduce:transform-none hover:-translate-y-1">
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function ProjectImageMotion({ children }: { children: ReactNode }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={false}
-      whileHover={reduceMotion ? undefined : { scale: 1.025 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute inset-0"
-    >
+    <div className="absolute inset-0 transition-transform duration-500 motion-reduce:transform-none group-hover:scale-[1.025]">
       {children}
-    </motion.div>
+    </div>
   );
 }

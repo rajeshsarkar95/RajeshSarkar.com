@@ -12,7 +12,7 @@ export function useTheme(){
     setMounted(true)
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
   },[])
-
+  
   const toggleTheme = useCallback(()=>{
     setIsDark((prev)=>{
       const next = !prev

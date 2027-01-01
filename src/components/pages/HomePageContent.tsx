@@ -1,17 +1,19 @@
 "use client";
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import Footer from "@/components/layout/Footer";
 import AboutSection from "@/components/sections/AboutSection";
-import BooksComponent from "@/components/sections/BooksSection";
-import CertificationsSection from "@/components/sections/CertificationsSection";
-import ContactSection from "@/components/sections/ContactSection";
-import EducationSection from "@/components/sections/Educations";
-import ExperienceSection from "@/components/sections/ExperienceSection";
 import HeroSection from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ServicesGrid from "@/components/service/servicesgrid";
+
+const BooksComponent = dynamic(() => import("@/components/sections/BooksSection"), { ssr: true });
+const CertificationsSection = dynamic(() => import("@/components/sections/CertificationsSection"), { ssr: true });
+const ContactSection = dynamic(() => import("@/components/sections/ContactSection"), { ssr: true });
+const EducationSection = dynamic(() => import("@/components/sections/Educations"), { ssr: true });
+const ExperienceSection = dynamic(() => import("@/components/sections/ExperienceSection"), { ssr: true });
+const WhatsAppButton = dynamic(() => import("@/components/WhatsAppButton"), { ssr: false });
 
 function useScrollReveal() {
   useEffect(() => {

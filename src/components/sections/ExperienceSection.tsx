@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { experiences } from '@/data/portfolio'
 
 const experienceMeta = [
@@ -11,13 +10,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" aria-labelledby="exp-heading" className="c-section overflow-hidden border-y border-[var(--border)] bg-[var(--bg)]">
       <div className="c-container">
-        <motion.header
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.55 }}
-          className="mb-10 grid gap-4 border-b border-[var(--border)] pb-7 md:grid-cols-12 md:items-end"
-        >
+        <header className="mb-10 grid gap-4 border-b border-[var(--border)] pb-7 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="section-kicker">Professional journey</p>
             <h2 id="exp-heading" className="section-title">Experience</h2>
@@ -25,27 +18,17 @@ export default function ExperienceSection() {
           <p className="max-w-md text-sm leading-6 text-[var(--text2)] md:col-span-4 md:text-right">
             Building products, APIs, interfaces, and reliable engineering solutions.
           </p>
-        </motion.header>
+        </header>
 
         <div role="list" aria-label="Work experience" className="relative">
           <div className="absolute bottom-8 left-[9px] top-8 hidden w-px bg-[var(--border)] md:block" aria-hidden="true">
-            <motion.div
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.1, ease: 'easeOut' }}
-              className="h-full origin-top bg-gradient-to-b from-[var(--accent)] via-[var(--accent2)] to-transparent"
-            />
+            <div className="h-full origin-top bg-gradient-to-b from-[var(--accent)] via-[var(--accent2)] to-transparent" />
           </div>
 
           {experiences.map((experience, index) => (
-            <motion.article
+            <article
               key={experience.id}
               role="listitem"
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.16 }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
               className="group relative grid gap-5 border-b border-[var(--border)] py-8 last:border-b-0 md:grid-cols-[190px_20px_minmax(0,1fr)] md:gap-6"
             >
               <div className="md:pt-1">
@@ -111,7 +94,7 @@ export default function ExperienceSection() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
