@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://prorajeshsarkar.vercel.app";
+export const siteUrl = "https://www.rajeshsarkar.services";
 export const siteName = "Rajesh Sarkar";
 export const socialProfiles = [
   "https://github.com/rajeshsarkar95",

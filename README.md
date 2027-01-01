@@ -107,7 +107,7 @@ Or push to GitHub and connect at vercel.com — zero config needed.
 ## Search indexing
 
 - The App Router generates `/sitemap.xml` and `/robots.txt` from `src/app/sitemap.ts` and `src/app/robots.ts`.
-- Set `prorajeshsarkar.vercel.app` as the primary Vercel domain and verify the property in Google Search Console before submitting the sitemap.
+- Set `www.rajeshsarkar.services` as the primary Vercel domain and verify the property in Google Search Console before submitting the sitemap.
 - After the site is deployed, run `npm run indexnow:submit` to submit sitemap URLs to IndexNow-compatible search engines. IndexNow does not submit URLs to Google.
 - Add a Google Analytics measurement ID and configure any required consent controls before enabling visitor analytics.
 
@@ -123,7 +123,7 @@ Or push to GitHub and connect at vercel.com — zero config needed.
 
 ### CMS setup
 
-1. Create a GitHub OAuth app with callback URL `https://prorajeshsarkar.vercel.app/api/auth/callback/github` (use `http://localhost:3000/api/auth/callback/github` for local development).
+1. Create a GitHub OAuth app with callback URL `https://www.rajeshsarkar.services/api/auth/callback/github` (use `http://localhost:3000/api/auth/callback/github` for local development).
 2. Add `GITHUB_ID`, `GITHUB_SECRET`, `BLOG_ADMIN_GITHUB_LOGIN`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `MONGODB_URI`, and `MONGODB_DB` to the deployment environment. Set the allowlist to the exact GitHub login authorized to publish.
 3. Generate `NEXTAUTH_SECRET` locally with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"` and store it only in the deployment's secret settings and an ignored local `.env.local`.
 4. Redeploy, sign in at `/admin/blog`, and test with a draft before publishing. Due scheduled articles appear on the next CMS read after their date; the published content cache revalidates within five minutes.

@@ -14,10 +14,10 @@ const nextConfig = {
         has: [
           {
             type: "host",
-            value: "(?:www\\.)?rajeshsarkar\\.services",
+            value: "prorajeshsarkar\\.vercel\\.app",
           },
         ],
-        destination: "https://prorajeshsarkar.vercel.app/:path*",
+        destination: "https://www.rajeshsarkar.services/:path*",
         permanent: true,
       },
     ];
